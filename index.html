@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Obras Conceito">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/img/render.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/render.webp" imagesrcset="assets/img/render-s.webp 640w, assets/img/render.webp 960w" imagesizes="(max-width:820px) 55vw, 46vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: abertura em camadas 3D que inclinam com o ponteiro; maquete da obra que gira e se monta por etapa;
@@ -236,8 +236,47 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 
 
 
+
+/* ---------- Menu hambúrguer (celular e tablet) ---------- */
+.burger{display:none;order:3;position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:0;flex:none}
+.burger i{position:absolute;left:11px;right:11px;height:2.5px;border-radius:2px;background:var(--text);transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .25s,width .35s,background .3s}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:20.5px;right:17px}.burger i:nth-child(3){top:27px}
+.burger:hover i:nth-child(2){right:11px}
+.menu-aberto .burger{background:var(--grad);border-color:transparent}
+.menu-aberto .burger i{background:#fff}
+.menu-aberto .burger i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-aberto .burger i:nth-child(2){opacity:0;transform:translateX(-12px)}
+.menu-aberto .burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.menu-cel{position:absolute;left:0;right:0;top:100%;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow:auto;display:flex;flex-direction:column;gap:22px;padding:22px 20px 32px;
+  background:var(--bg);background-image:radial-gradient(120% 60% at 100% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%);
+  clip-path:circle(0 at calc(100% - 42px) -32px);visibility:hidden;transition:clip-path .6s cubic-bezier(.22,1,.36,1),visibility 0s .6s}
+.menu-cel[hidden]{display:none}
+.menu-aberto .menu-cel{clip-path:circle(150% at calc(100% - 42px) -32px);visibility:visible;transition:clip-path .7s cubic-bezier(.22,1,.36,1)}
+.menu-cel nav{display:flex;flex-direction:column}
+.menu-cel nav a{display:flex;align-items:baseline;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font:700 clamp(24px,7vw,34px)/1.1 var(--display);
+  opacity:0;transform:translateX(28px);transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1),color .2s,padding-left .3s}
+.menu-cel nav a small{font:600 12px var(--mono);color:var(--accent)}
+.menu-cel nav a:active,.menu-cel nav a:hover{color:var(--accent);padding-left:12px}
+.menu-aberto .menu-cel nav a,.menu-aberto .menu-cel>.btn{opacity:1;transform:none}
+.menu-aberto .menu-cel nav a:nth-child(1){transition-delay:.10s}.menu-aberto .menu-cel nav a:nth-child(2){transition-delay:.15s}.menu-aberto .menu-cel nav a:nth-child(3){transition-delay:.20s}
+.menu-aberto .menu-cel nav a:nth-child(4){transition-delay:.25s}.menu-aberto .menu-cel nav a:nth-child(5){transition-delay:.30s}.menu-aberto .menu-cel nav a:nth-child(6){transition-delay:.35s}
+.menu-cel>.btn{min-height:54px;font-size:17px;opacity:0;transform:translateY(16px);transition:opacity .4s .4s,transform .5s .4s cubic-bezier(.22,1,.36,1)}
+html.menu-aberto{overflow:hidden}
+@media (max-width:960px){.nav{flex-wrap:nowrap;gap:10px}.nav>nav{display:none}.burger{display:block}.entrar-topo{margin-left:auto}.theme{margin-left:0}}
+@media (max-width:520px){.entrar-topo{display:none}.theme{margin-left:auto}.logo{font-size:17px}}
+@media (min-width:961px){.menu-cel{display:none!important}}
+/* ---------- Responsividade e leveza no celular ---------- */
+img{max-width:100%;height:auto}
+@media (max-width:820px){
+  body{background-attachment:scroll,scroll}
+  .hero{padding:28px 0 40px}.hero h1{font-size:clamp(34px,10.5vw,52px)}
+  .head{margin-bottom:22px}h2{font-size:clamp(26px,7.4vw,36px)}
+  .chip{backdrop-filter:none}.v-estoque{backdrop-filter:none;background:rgba(13,15,18,.86)}
+  .fan{max-width:460px;margin-inline:auto;width:100%}
+  #perfis .galeria-filtro{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:20px}#perfis .galeria-filtro button{white-space:nowrap;flex:none}
+}
+@media (max-width:380px){.wrap{padding:0 16px}.lojas{flex-direction:column}.loja{flex:none}.login{padding:22px 18px}.m-txt{padding:16px}}
 /* ---------- Desempenho ---------- */
-#perfis,#recursos,#app,#entrar,#contato{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .dorme,.dorme *,.dorme *::before,.dorme *::after{animation-play-state:paused!important}
 /* ---------- Mosaico de recursos ---------- */
 .mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(250px,auto);gap:14px;
@@ -417,10 +456,9 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 .janela::backdrop{background:rgba(13,15,18,.6);backdrop-filter:blur(4px)}
 .janela form{padding:26px;display:flex;flex-direction:column;gap:14px}
 .janela ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;line-height:1.5}
-@media (max-width:820px){.login-grid{grid-template-columns:minmax(0,1fr)}.entrar-topo{margin-left:auto}.theme{margin-left:0}.loja{flex:1 1 150px}}
+@media (max-width:820px){.login-grid{grid-template-columns:minmax(0,1fr)}.loja{flex:1 1 150px}}
 @media (max-width:820px){
   .tilt,.model,.app{grid-template-columns:minmax(0,1fr)}
-  .nav nav{display:none}.theme{margin-left:auto}
   section{padding:52px 0}.stage{min-height:380px}
   .chip.a{right:0}.l-photo{inset:0 0 8% 8%}
 }
@@ -440,10 +478,22 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
       <a href="#maquete">Maquete 3D</a><a href="#obras">Obras</a><a href="#perfis">Perfis</a><a href="#recursos">Recursos</a><a href="#app">App</a><a href="#entrar">Entrar</a>
     </nav>
     <a class="btn solid entrar-topo" href="#entrar">Entrar</a>
+    <button class="burger" id="burger" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menuCel"><i></i><i></i><i></i></button>
     <button class="theme" id="tema" aria-label="Trocar entre tema claro e escuro">
       <svg class="moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
     </button>
+  </div>
+  <div class="menu-cel" id="menuCel" hidden>
+    <nav aria-label="Menu">
+      <a href="#maquete"><small>01</small>Maquete 3D</a>
+      <a href="#obras"><small>02</small>Obras</a>
+      <a href="#perfis"><small>03</small>Perfis</a>
+      <a href="#recursos"><small>04</small>Recursos</a>
+      <a href="#app"><small>05</small>Instalar o app</a>
+      <a href="#contato"><small>06</small>Contato</a>
+    </nav>
+    <a class="btn solid" href="#entrar">Entrar no painel</a>
   </div>
 </header>
 
@@ -464,10 +514,10 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
         </div>
       </div>
       <div class="l-visual">
-        <div class="l-photo fx-img"><img fetchpriority="high" decoding="async" src="assets/img/render.webp" alt="Casa moderna de dois andares pronta, ao pôr do sol"></div>
-        <img fetchpriority="high" decoding="async" class="l-phone" data-d="assets/img/app-cliente-d.webp" data-l="assets/img/app-cliente-l.webp" src="assets/img/app-cliente-l.webp" alt="Tela do app com o avanço da obra">
+        <div class="l-photo fx-img"><img fetchpriority="high" decoding="async" src="assets/img/render.webp" srcset="assets/img/render-s.webp 640w, assets/img/render.webp 960w" sizes="(max-width:820px) 55vw, 46vw" width="960" height="640" alt="Casa moderna de dois andares pronta, ao pôr do sol"></div>
+        <img fetchpriority="high" decoding="async" class="l-phone" data-d="assets/img/app-cliente-d.webp" data-l="assets/img/app-cliente-l.webp" width="440" height="952" alt="Tela do app com o avanço da obra">
         <div class="chip a"><span class="dot"></span><span><b>62%</b><span class="muted">concluído · exemplo</span></span></div>
-        <div class="chip b"><img loading="lazy" decoding="async" src="assets/img/alvenaria.webp" alt=""><span><strong>Foto do mestre</strong><br><span class="muted">Alvenaria · há 14 min</span></span></div>
+        <div class="chip b"><img loading="lazy" decoding="async" width="44" height="44" src="assets/img/alvenaria-s.webp" alt=""><span><strong>Foto do mestre</strong><br><span class="muted">Alvenaria · há 14 min</span></span></div>
       </div>
     </div>
   </div>
@@ -493,7 +543,7 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
       <div class="panel">
         <div class="steps" id="steps" role="group" aria-label="Etapas da obra"></div>
         <div class="info" id="info">
-          <div class="fx-img"><img loading="lazy" decoding="async" id="infoImg" src="assets/img/alvenaria.webp" alt="">
+          <div class="fx-img"><img loading="lazy" decoding="async" id="infoImg" src="assets/img/alvenaria-s.webp" alt="">
           </div>
           <div>
             <span class="tag" id="infoTag">ALVENARIA</span>
@@ -526,8 +576,8 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 <!-- 4. Perfis -->
 <section class="faixa" id="faixa" aria-label="Obras Conceito no canteiro">
   <div class="faixa-fotos" aria-hidden="true">
-    <img loading="lazy" decoding="async" class="on" src="assets/img/banda-parafusadeira.webp" alt="">
-    <img loading="lazy" decoding="async" src="assets/img/banda-drone.webp" alt="">
+    <picture><source media="(max-width:820px)" srcset="assets/img/banda-parafusadeira-m.webp"><img loading="lazy" decoding="async" class="on" src="assets/img/banda-parafusadeira.webp" alt=""></picture>
+    <picture><source media="(max-width:820px)" srcset="assets/img/banda-drone-m.webp"><img loading="lazy" decoding="async" src="assets/img/banda-drone.webp" alt=""></picture>
   </div>
   <div class="wrap faixa-texto" data-reveal>
     <span class="mono">Trabalhando com a gente</span>
@@ -582,9 +632,9 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
       </div>
     </div>
     <div data-reveal class="fan" id="fan">
-      <img loading="lazy" decoding="async" data-d="assets/img/app-cronograma-d.webp" data-l="assets/img/app-cronograma-l.webp" src="assets/img/app-cronograma-l.webp" alt="Tela de cronograma do app">
-      <img loading="lazy" decoding="async" data-d="assets/img/app-cliente-d.webp" data-l="assets/img/app-cliente-l.webp" src="assets/img/app-cliente-l.webp" alt="Tela do dono da obra">
-      <img loading="lazy" decoding="async" data-d="assets/img/app-camera-d.webp" data-l="assets/img/app-camera-l.webp" src="assets/img/app-camera-l.webp" alt="Tela da câmera com fantasma">
+      <img loading="lazy" decoding="async" data-d="assets/img/app-cronograma-d.webp" data-l="assets/img/app-cronograma-l.webp" width="440" height="952" alt="Tela de cronograma do app">
+      <img loading="lazy" decoding="async" data-d="assets/img/app-cliente-d.webp" data-l="assets/img/app-cliente-l.webp" width="440" height="952" alt="Tela do dono da obra">
+      <img loading="lazy" decoding="async" data-d="assets/img/app-camera-d.webp" data-l="assets/img/app-camera-l.webp" width="440" height="952" alt="Tela da câmera com fantasma">
     </div>
   </div>
 </section>
@@ -844,12 +894,15 @@ document.getElementById('heroIcons').innerHTML = svgIlus('guindaste', 430);
     tilt.style.setProperty('--gx', (e.clientX - r.left) / r.width * 100 + '%');
   });
   hero.addEventListener('pointerleave', () => { ax = ay = 0; });
-  (function quadro(t) {
+  const quadro = (function quadro(t) {
     if (!temMouse) { ay = Math.sin((t - t0) / 3000) * 4; ax = Math.cos((t - t0) / 3800) * 2; } // balanço lento no toque
     x += (ax - x) * .08; y += (ay - y) * .08;
     tilt.style.transform = `rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
-    requestAnimationFrame(quadro);
-  })(t0);
+    if (naTela) requestAnimationFrame(quadro); else rodando = false;
+  });
+  // só anima com a abertura visível: fora da tela o laço para e não gasta bateria
+  let naTela = false, rodando = false;
+  new IntersectionObserver(([e]) => { naTela = e.isIntersecting; if (naTela && !rodando) { rodando = true; requestAnimationFrame(quadro); } }).observe(hero);
 })();
 
 // ---------- Maquete 3D ----------
@@ -954,7 +1007,7 @@ function etapa(n) {
   const e = ETAPAS[n - 1];
   passos.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n - 1));
   info.style.setProperty('--k', `var(${e.k})`);
-  document.getElementById('infoImg').src = e.img;
+  document.getElementById('infoImg').src = e.img.replace('.webp', '-s.webp');
   document.getElementById('infoImg').alt = 'Foto da etapa ' + e.nome;
   document.getElementById('infoTag').textContent = 'ETAPA ' + n + ' DE 5';
   document.getElementById('infoTitle').textContent = e.nome;
@@ -994,13 +1047,16 @@ etapa(3);
   });
   document.getElementById('esq').onclick = () => { vy = -6; parado = performance.now(); };
   document.getElementById('dir').onclick = () => { vy = 6; parado = performance.now(); };
-  (function quadro(t) {
+  const quadro = (function quadro(t) {
     if (!arrastando) {
       ry += vy; vy *= .93;                                   // inércia
       if (!semMovimento && t - parado > 3500) ry += .12;     // volta a girar sozinha
     }
-    pinta(); requestAnimationFrame(quadro);
-  })(0);
+    pinta(); if (naTela) requestAnimationFrame(quadro); else rodando = false;
+  });
+  let naTela = false, rodando = false;
+  new IntersectionObserver(([e]) => { naTela = e.isIntersecting; if (naTela && !rodando) { rodando = true; requestAnimationFrame(quadro); } }, { rootMargin: '100px' }).observe(palco);
+  pinta();
 })();
 
 // ---------- Trilho de obras ----------
@@ -1154,6 +1210,33 @@ if (temMouse && !semMovimento) {
 }
 
 
+// ---------- Menu hambúrguer ----------
+(() => {
+  const b = document.getElementById('burger'), m = document.getElementById('menuCel'), raizHtml = document.documentElement;
+  const abrir = (sim) => {
+    if (sim) { m.hidden = false; void m.offsetWidth; }            // tira o hidden antes, para a animação de abrir acontecer
+    raizHtml.classList.toggle('menu-aberto', sim);
+    b.setAttribute('aria-expanded', sim); b.setAttribute('aria-label', sim ? 'Fechar o menu' : 'Abrir o menu');
+    if (!sim) setTimeout(() => { if (!raizHtml.classList.contains('menu-aberto')) m.hidden = true; }, 650);
+  };
+  b.addEventListener('click', () => abrir(!raizHtml.classList.contains('menu-aberto')));
+  m.addEventListener('click', (e) => { if (e.target.closest('a')) abrir(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && raizHtml.classList.contains('menu-aberto')) { abrir(false); b.focus(); } });
+  matchMedia('(min-width:961px)').addEventListener('change', (e) => { if (e.matches) abrir(false); });
+})();
+
+// ---------- Desempenho: cada foto tem uma versão pequena (480 px); o navegador escolhe pela largura real na tela ----------
+const LARG = {"acabamento": 600, "alvenaria": 960, "equipe": 960, "estrutura": 600, "fachada": 960, "fundacao": 600, "instalacoes": 800, "material": 800, "modelo3d": 800, "p-arquiteto": 960, "p-engenheira": 960, "p-mestre": 960, "p-pedreiros": 960, "p-tecnica": 960, "render": 960};
+function fotosLeves(raiz = document) {
+  raiz.querySelectorAll('img[src^="assets/img/"]:not([srcset]):not([data-d]):not(#infoImg)').forEach(i => {
+    const n = i.getAttribute('src').slice(11, -5); if (!LARG[n]) return;
+    // no celular a conta é feita por meia tela de propósito: telas 3x não precisam da foto inteira
+    i.sizes = '(max-width:640px) 50vw, (max-width:1100px) 38vw, 33vw';
+    i.srcset = `assets/img/${n}-s.webp ${Math.min(640, LARG[n]) === LARG[n] || n === 'alvenaria' ? 480 : 640}w, assets/img/${n}.webp ${LARG[n]}w`;
+  });
+}
+fotosLeves();
+
 // ---------- Desempenho: seção fora da tela fica com as animações pausadas ----------
 (() => {
   const o = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('dorme', !e.isIntersecting)), { rootMargin: '200px' });
@@ -1230,7 +1313,7 @@ if (temMouse && !semMovimento) {
   });
 })();
 </script>
-<script type="module" src="assets/js/site.js?v=4"></script>
+<script type="module" src="assets/js/site.js?v=5"></script>
 <script type="module" src="assets/js/login.js?v=2"></script>
 </body>
 </html>

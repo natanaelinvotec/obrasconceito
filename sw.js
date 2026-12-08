@@ -2,10 +2,10 @@
 // 1) Fotos, ícones, fontes e o SDK do Firebase: guardados uma vez, servidos na hora (não mudam; o nome muda quando mudam).
 // 2) Páginas, CSS e JS do site: abre a cópia guardada na hora e busca a versão nova por trás.
 // 3) Dados da obra (Firestore, login): nunca passam por aqui, sempre ao vivo.
-const V = 'v2';
+const V = 'v3';
 const FIXO = 'oc-fixo-' + V, PAGINAS = 'oc-paginas-' + V;
 const BASE = ['./', './admin/', './manifest.webmanifest', './assets/js/firebase-config.js',
-  './assets/img/render.webp', './assets/img/app-cliente-l.webp', './assets/img/app-cliente-d.webp', './assets/img/alvenaria.webp',
+  './assets/img/render-s.webp', './assets/img/app-cliente-l.webp', './assets/img/app-cliente-d.webp', './assets/img/alvenaria-s.webp',
   './assets/img/logo.svg', './assets/img/favicon.svg', './assets/icons/icon-192.png'];
 const SDK = ['firebase-app', 'firebase-auth', 'firebase-firestore', 'firebase-firestore-lite'].map(n => `https://www.gstatic.com/firebasejs/10.12.4/${n}.js`);
 
