@@ -232,6 +232,50 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 /* barra de progresso de leitura */
 .progresso{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:40;box-shadow:0 0 12px var(--glow)}
 
+
+/* ---------- Faixa amarela com foto ---------- */
+.faixa{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center;padding:0;color:#fff;isolation:isolate}
+.faixa-fotos{position:absolute;inset:-40px 0;z-index:-2}
+.faixa-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s ease-out}
+.faixa-fotos img.on{opacity:1;transform:scale(1)}
+.faixa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(242,169,0,.94) 0%,rgba(242,169,0,.86) 42%,rgba(242,169,0,.45) 75%,rgba(242,169,0,.25) 100%);mix-blend-mode:multiply}
+.faixa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,193,7,.55),rgba(255,193,7,.15) 70%,transparent)}
+.faixa-texto{display:flex;flex-direction:column;gap:14px;padding-block:90px;max-width:1180px}
+.faixa-texto .mono{font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.faixa-texto h2{color:#fff;-webkit-text-fill-color:#fff;background:none;margin:0;font-size:clamp(30px,4.2vw,52px);line-height:1.08;text-transform:uppercase;letter-spacing:-.01em;max-width:13em;text-shadow:0 2px 18px rgba(120,60,0,.35)}
+.faixa-texto p{margin:0;max-width:30em;font-size:17px;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.faixa-btn{align-self:flex-start;margin-top:8px;background:transparent;color:#fff;border:2px solid #fff;border-radius:4px;letter-spacing:.08em;text-transform:uppercase;font-size:13px;min-height:48px;padding:0 24px;transition:background .3s,color .3s,transform .3s}
+.faixa-btn:hover{background:#fff;color:#1A1205;transform:translateY(-2px)}
+.faixa-pontos{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:flex;gap:10px}
+.faixa-pontos button{width:34px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:background .3s,width .3s}
+.faixa-pontos button.on{background:#fff;width:54px}
+/* ---------- Galeria de perfis ---------- */
+.galeria-filtro{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:20px 16px;background:#1C1C1E;margin-top:8px}
+.galeria-filtro button{background:none;border:0;color:#D9D9DE;font:500 15px var(--body);cursor:pointer;padding:6px 2px;position:relative}
+.galeria-filtro button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#F2A900;transform:scaleX(0);transition:transform .3s}
+.galeria-filtro button:hover::after,.galeria-filtro button.on::after{transform:scaleX(1)}
+.galeria-filtro button.on{color:#F2A900}
+.galeria{display:grid;grid-template-columns:repeat(4,1fr)}
+.foto{position:relative;overflow:hidden;aspect-ratio:4/3;margin:0;cursor:pointer;background:#111;transition:opacity .45s,transform .45s}
+.foto.fora{display:none}
+.foto.sumindo{opacity:0;transform:scale(.94)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.22,1,.36,1),filter .6s}
+.foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,15,18,0) 35%,rgba(13,15,18,.88) 100%);transition:background .5s}
+.foto figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px;color:#fff;display:flex;flex-direction:column;gap:6px}
+.foto .tag{align-self:flex-start;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:#F2A900;color:#1A1205;padding:4px 8px;border-radius:3px}
+.foto h3{margin:0;font-size:21px}
+.foto p{margin:0;font-size:14px;line-height:1.45;opacity:0;max-height:0;transform:translateY(12px);transition:opacity .45s,transform .45s,max-height .5s}
+.foto:hover img,.foto.aberta img{transform:scale(1.1);filter:saturate(1.15)}
+.foto:hover::before,.foto.aberta::before{background:linear-gradient(180deg,rgba(242,169,0,.15) 0%,rgba(13,15,18,.92) 100%)}
+.foto:hover p,.foto.aberta p{opacity:1;max-height:120px;transform:none}
+.foto::after{content:"";position:absolute;inset:14px;z-index:2;border:1px solid rgba(255,255,255,.0);transition:border-color .5s,inset .5s;pointer-events:none}
+.foto:hover::after,.foto.aberta::after{border-color:rgba(255,255,255,.55);inset:10px}
+.foto.extra{background:var(--grad)}
+.foto.extra img{opacity:.25;mix-blend-mode:multiply}
+@media (max-width:1100px){.galeria{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.faixa{min-height:720px;align-items:flex-start}.faixa-texto{padding-block:56px 0}.faixa-fotos img{object-position:80% 100%;object-fit:cover;top:auto;height:62%}.faixa-fotos{inset:0}.faixa::before{background:linear-gradient(180deg,rgba(242,169,0,1) 0%,rgba(242,169,0,1) 45%,rgba(242,169,0,.25) 60%,rgba(242,169,0,.1) 100%)}.faixa::after{display:none}.faixa{background:#F2A900}.faixa::before{mix-blend-mode:normal}.faixa-fotos img{height:55%}.foto p{opacity:1;max-height:120px;transform:none}}
+@media (max-width:520px){.galeria{grid-template-columns:1fr}.foto{aspect-ratio:16/10}}
+
 /* ---------- Instaladores e login ---------- */
 .entrar-topo{min-height:40px;padding:0 18px;font-size:14px}
 .instalar{display:flex;flex-direction:column;gap:12px;margin-top:8px;padding:18px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface) 70%)}
@@ -277,7 +321,6 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 </head>
 <body>
 <div class="progresso" id="progresso" aria-hidden="true"></div>
-<div class="bg-vetores" id="bgVetores" aria-hidden="true"></div>
 
 <header>
   <div class="wrap nav">
@@ -373,14 +416,32 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 </section>
 
 <!-- 4. Perfis -->
+<section class="faixa" id="faixa" aria-label="Obras Conceito no canteiro">
+  <div class="faixa-fotos" aria-hidden="true">
+    <img class="on" src="assets/img/banda-parafusadeira.jpg" alt="">
+    <img src="assets/img/banda-drone.jpg" alt="">
+  </div>
+  <div class="wrap faixa-texto" data-reveal>
+    <span class="mono">Trabalhando com a gente</span>
+    <h2>Da parafusadeira ao drone:<br>a obra inteira no seu celular</h2>
+    <p>Foto de cada etapa, voo de drone para ver o todo e o cronograma ajustado no mesmo dia.</p>
+    <a class="btn faixa-btn" href="#contato">Pedir uma demonstração</a>
+  </div>
+  <div class="faixa-pontos" role="tablist" aria-label="Trocar a foto"><button aria-label="Foto 1" class="on"></button><button aria-label="Foto 2"></button></div>
+</section>
+
 <section id="perfis">
   <div class="wrap">
     <div data-reveal class="head">
       <span class="mono eyebrow">Quem usa</span>
       <h2>Cada pessoa vê só o que precisa</h2>
+      <p class="muted">Toque numa foto para ver o que aquele perfil faz no app.</p>
     </div>
-    <div data-reveal class="grid3" id="perfisGrid"></div>
   </div>
+  <div class="galeria-filtro" role="group" aria-label="Filtrar perfis">
+    <button class="on" data-f="todos">Todos</button><button data-f="escritorio">Escritório</button><button data-f="canteiro">Canteiro</button><button data-f="cliente">Cliente e equipe</button>
+  </div>
+  <div class="galeria" id="perfisGrid"></div>
 </section>
 
 <!-- 5. Recursos -->
@@ -641,7 +702,7 @@ function lugares(W, celular) {
   return L;
 }
 function desenharFundo() {
-  const caixa = document.getElementById('bgVetores');
+  const caixa = document.getElementById('bgVetores'); if (!caixa) return;
   const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight, celular = W < 820;
   caixa.style.height = H + 'px';
   caixa.innerHTML = lugares(W, celular).map(({ nome, larg, x, y }, i) =>
@@ -857,16 +918,47 @@ document.getElementById('ant').onclick = () => trilho.scrollBy({ left: -350, beh
 document.getElementById('prox').onclick = () => trilho.scrollBy({ left: 350, behavior: 'smooth' });
 
 // ---------- Perfis e recursos ----------
+// Galeria de perfis: [grupo do filtro, etiqueta, nome, o que faz no app, foto]
 const PERFIS = [
-  ['DO', 'Dono da obra', 'Acompanha avanço, fotos, prazo e gastos. Libera o pagamento de cada etapa.'],
-  ['EN', 'Engenheiro', 'Lança a obra, as etapas e os materiais. Aprova cronograma, notas e etapas.'],
-  ['AR', 'Arquiteto', 'Sobe o projeto e as revisões. Compara o projeto com a obra.'],
-  ['MO', 'Mestre de obras', 'Envia as cinco fotos de cada etapa, dita observações e registra o consumo.'],
-  ['TS', 'Técnico de segurança', 'Faz o checklist do dia, registra ocorrências e pode parar uma frente.'],
-  ['PE', 'Pedreiros', 'Abrem pelo QR do canteiro o passo a passo de execução da etapa, sem login.']
+  ['escritorio', 'Escritório', 'Engenheiro', 'Lança a obra, as etapas e os materiais. Aprova cronograma, notas fiscais e etapas.', 'p-engenheira.jpg'],
+  ['escritorio', 'Escritório', 'Arquiteto', 'Sobe o projeto e as revisões e compara o projeto com o que está sendo construído.', 'p-arquiteto.jpg'],
+  ['canteiro', 'Canteiro', 'Mestre de obras', 'Envia as cinco fotos de cada etapa, dita observações e registra o consumo de material.', 'p-mestre.jpg'],
+  ['canteiro', 'Canteiro', 'Técnico de segurança', 'Faz o checklist do dia, registra ocorrências e pode parar uma frente de trabalho.', 'p-tecnica.jpg'],
+  ['canteiro', 'Canteiro', 'Pedreiros', 'Abrem pelo QR do canteiro o passo a passo de execução da etapa, sem precisar de login.', 'p-pedreiros.jpg'],
+  ['cliente', 'Cliente', 'Dono da obra', 'Acompanha avanço, fotos, prazo e gastos, e libera o pagamento de cada etapa.', 'fachada.jpg'],
+  ['cliente', 'Equipe', 'Marketing', 'Escolhe as melhores fotos da obra e atualiza o site e o portfólio pelo painel.', 'render.jpg'],
+  ['cliente', 'Sob medida', 'Perfil personalizado', 'O administrador marca módulo por módulo o que cada pessoa pode ver ou editar.', 'acabamento.jpg', 'extra']
 ];
-document.getElementById('perfisGrid').innerHTML = PERFIS.map(([s, n, d]) =>
-  `<div class="tile"><div class="in" data-tilt><span class="ic">${s}</span><h3>${n}</h3><p class="muted">${d}</p></div></div>`).join('');
+const galeria = document.getElementById('perfisGrid');
+galeria.innerHTML = PERFIS.map(([g, tag, n, d, img, extra]) =>
+  `<figure class="foto ${extra || ''}" data-g="${g}" tabindex="0"><img src="assets/img/${img}" alt="${n} usando o Obras Conceito" loading="lazy"><figcaption><span class="tag">${tag}</span><h3>${n}</h3><p>${d}</p></figcaption></figure>`).join('');
+// Toque abre o texto (no celular não existe "passar o mouse")
+galeria.addEventListener('click', (e) => { const f = e.target.closest('.foto'); if (!f) return; galeria.querySelectorAll('.foto.aberta').forEach(x => x !== f && x.classList.remove('aberta')); f.classList.toggle('aberta'); });
+galeria.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('foto')) e.target.click(); });
+// Filtro: as fotos que saem encolhem e somem; as que ficam reaparecem
+document.querySelectorAll('.galeria-filtro button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.galeria-filtro button').forEach(x => x.classList.toggle('on', x === b));
+  const f = b.dataset.f, fotos = [...galeria.children];
+  fotos.forEach(el => el.classList.add('sumindo'));
+  setTimeout(() => {
+    fotos.forEach(el => el.classList.toggle('fora', f !== 'todos' && el.dataset.g !== f));
+    requestAnimationFrame(() => fotos.forEach((el, i) => setTimeout(() => el.classList.remove('sumindo'), i * 60)));
+  }, 320);
+}));
+// Faixa amarela: troca a foto a cada 6 s e anda um pouco mais devagar que a página (paralaxe)
+(() => {
+  const fotos = [...document.querySelectorAll('.faixa-fotos img')], pontos = [...document.querySelectorAll('.faixa-pontos button')];
+  let atual = 0, timer;
+  const ir = (i) => { atual = i; fotos.forEach((f, k) => f.classList.toggle('on', k === i)); pontos.forEach((p, k) => p.classList.toggle('on', k === i)); };
+  const tocar = () => { clearInterval(timer); if (!semMovimento) timer = setInterval(() => ir((atual + 1) % fotos.length), 6000); };
+  pontos.forEach((p, i) => p.addEventListener('click', () => { ir(i); tocar(); }));
+  tocar();
+  const faixa = document.getElementById('faixa'), camada = faixa.querySelector('.faixa-fotos');
+  if (!semMovimento) addEventListener('scroll', () => requestAnimationFrame(() => {
+    const r = faixa.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    camada.style.transform = `translate3d(0,${((r.top + r.height / 2 - innerHeight / 2) * -0.08).toFixed(1)}px,0)`;
+  }), { passive: true });
+})();
 const RECURSOS = [
   ['Câmera com fantasma', 'A foto de ontem aparece transparente na câmera. Todo dia sai o mesmo ângulo e o app monta o timelapse.'],
   ['Diário do dia e do mês', 'Tudo o que aconteceu no canteiro em ordem de horário, com a evolução do mês.'],
@@ -971,7 +1063,7 @@ if (temMouse && !semMovimento) {
   });
 })();
 </script>
-<script type="module" src="assets/js/site.js?v=2"></script>
+<script type="module" src="assets/js/site.js?v=3"></script>
 <script type="module" src="assets/js/login.js?v=1"></script>
 </body>
 </html>
