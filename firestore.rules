@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// Obra Conceito — regras do Firestore (modelo Beli Art)
+// O papel interno "dono" é o administrador da plataforma (não o dono da obra).
+// Papel "dono" acessa tudo. Os demais usuários só acessam os módulos
+// liberados em usuarios/{uid}.permissoes  →  { modulo: "ver" | "editar" }
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signed() { return request.auth != null; }
+    function userPath(uid) { return /databases/$(db)/documents/usuarios/$(uid); }
+    function setupPath() { return /databases/$(db)/documents/config/setup; }
+    function me() { return get(userPath(request.auth.uid)).data; }
+    function ativo() { return signed() && exists(userPath(request.auth.uid)) && me().ativo == true; }
+    function dono() { return ativo() && me().papel == 'dono'; }
+    function pode(mod, nivel) {
+      return ativo() && (
+        me().papel == 'dono' ||
+        (nivel == 'ver'
+          ? me().permissoes.get(mod, '') in ['ver', 'editar']
+          : me().permissoes.get(mod, '') == 'editar')
+      );
+    }
+
+    // Marca que o primeiro administrador já foi criado.
+    match /config/setup {
+      allow read: if true;
+      allow create: if signed()
+        && !exists(setupPath())
+        && request.resource.data.ownerUid == request.auth.uid
+        && getAfter(userPath(request.auth.uid)).data.papel == 'dono';
+      allow update, delete: if false;
+    }
+
+    match /usuarios/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || dono());
+
+      // 1) primeiro acesso: cria a si mesmo como dono, junto com config/setup (mesmo lote)
+      // 2) depois disso, só o dono cria usuários
+      allow create: if (
+          signed() && request.auth.uid == uid
+          && !exists(setupPath())
+          && request.resource.data.papel == 'dono'
+          && request.resource.data.ativo == true
+          && getAfter(setupPath()).data.ownerUid == uid
+        ) || dono();
+
+      // o dono edita qualquer um, menos tirar o acesso do dono principal;
+      // o próprio usuário só muda o nome e o último acesso
+      allow update: if (dono() && !(
+            uid == get(setupPath()).data.ownerUid &&
+            request.resource.data.diff(resource.data).affectedKeys().hasAny(['papel', 'ativo', 'permissoes'])
+          ))
+        || (signed() && request.auth.uid == uid &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome', 'ultimoAcesso']));
+
+      allow delete: if dono() && uid != get(setupPath()).data.ownerUid;
+    }
+
+    // Módulos da obra: cada coleção exige a permissão do módulo correspondente.
+    match /obras/{id}     { allow read: if pode('obras', 'ver');     allow write: if pode('obras', 'editar'); }
+    match /etapas/{id}    { allow read: if pode('etapas', 'ver');    allow write: if pode('etapas', 'editar'); }
+    match /diario/{id}    { allow read: if pode('diario', 'ver');    allow write: if pode('diario', 'editar'); }
+    match /materiais/{id} { allow read: if pode('materiais', 'ver'); allow write: if pode('materiais', 'editar'); }
+    match /notas/{id}     { allow read: if pode('notas', 'ver');     allow write: if pode('notas', 'editar'); }
+    match /seguranca/{id} { allow read: if pode('seguranca', 'ver'); allow write: if pode('seguranca', 'editar'); }
+
+    // Conteúdo do site (textos e contato): leitura pública, escrita pelo editor
+    match /site/{docId} {
+      allow read: if true;
+      allow write: if pode('editor', 'editar');
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

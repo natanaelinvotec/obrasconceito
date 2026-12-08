@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel Obra Conceito</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<!-- Carregando -->
+<section id="tela-carregando" class="tela tela-centro">
+  <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div>
+  <div class="spinner" aria-label="Carregando"></div>
+</section>
+
+<!-- Primeiro acesso: cria o administrador -->
+<section id="tela-setup" class="tela tela-centro" hidden>
+  <form id="form-setup" class="cartao-auth">
+    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div>
+    <h1>Primeiro acesso</h1>
+    <p class="sub">Crie a conta do administrador da plataforma. Ela terá acesso completo e poderá adicionar engenheiros, arquitetos, mestres de obras, técnicos e donos de obra.</p>
+    <label>Seu nome<input name="nome" required autocomplete="name"></label>
+    <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+    <label>Senha<input name="senha" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Repita a senha<input name="senha2" type="password" required minlength="8" autocomplete="new-password"></label>
+    <p class="erro" role="alert"></p>
+    <button class="btn btn-primario" type="submit">Criar administrador e entrar</button>
+  </form>
+</section>
+
+<!-- Login -->
+<section id="tela-login" class="tela tela-centro" hidden>
+  <form id="form-login" class="cartao-auth">
+    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div>
+    <h1>Entrar no painel</h1>
+    <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+    <label>Senha<input name="senha" type="password" required autocomplete="current-password"></label>
+    <p class="erro" role="alert"></p>
+    <button class="btn btn-primario" type="submit">Entrar</button>
+    <button class="btn-link" type="button" id="btn-esqueci">Esqueci a senha</button>
+  </form>
+</section>
+
+<!-- Conta sem permissão -->
+<section id="tela-sem-acesso" class="tela tela-centro" hidden>
+  <div class="cartao-auth">
+    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div>
+    <h1>Acesso não liberado</h1>
+    <p class="sub">Sua conta existe, mas ainda não tem acesso ao painel ou foi desativada. Fale com o administrador.</p>
+    <button class="btn btn-secundario" type="button" data-acao="sair">Sair</button>
+  </div>
+</section>
+
+<!-- Painel -->
+<div id="app" hidden>
+  <aside class="lateral">
+    <a class="lateral-logo" href="../" target="_blank" rel="noopener" aria-label="Obra Conceito, abrir o site"><div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div></a>
+    <nav id="menu" aria-label="Módulos do painel"></nav>
+    <div class="lateral-usuario">
+      <span class="avatar" id="avatar"></span>
+      <div><b id="usuario-nome"></b><small id="usuario-papel"></small></div>
+      <button class="btn-icone" type="button" data-acao="sair" aria-label="Sair" title="Sair">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
+      </button>
+    </div>
+  </aside>
+  <main class="conteudo">
+    <header class="topo">
+      <div><small id="topo-sub"></small><h1 id="topo-titulo"></h1></div>
+      <div class="topo-acoes" id="topo-acoes"></div>
+    </header>
+    <div id="modulo"></div>
+  </main>
+</div>
+
+<!-- Janela de formulário -->
+<dialog id="janela">
+  <form method="dialog" id="janela-form">
+    <header><h2 id="janela-titulo"></h2><button class="btn-icone" value="cancelar" aria-label="Fechar">✕</button></header>
+    <div id="janela-corpo"></div>
+    <p class="erro" role="alert"></p>
+    <footer><button class="btn btn-secundario" value="cancelar">Cancelar</button><button class="btn btn-primario" value="salvar" id="janela-salvar">Salvar</button></footer>
+  </form>
+</dialog>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script type="module" src="admin.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obra Conceito — acompanhamento de obras em tempo real</title>
+<meta name="description" content="App para o dono acompanhar a obra em tempo real: fotos de cada etapa, cronograma, materiais e notas fiscais. Engenheiro, arquiteto, mestre de obras e técnico de segurança no mesmo lugar.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: abertura em camadas 3D que inclinam com o ponteiro; maquete da obra que gira e se monta por etapa;
+   trilho de obras em andamento; perfis; recursos; chamada final. Marca: Prumo (kit Obra Conceito). */
+:root{
+  --bg:#F4F2EE;--surface:#FFFFFF;--surface2:#ECE8E1;--line:#E2DED6;--text:#16181C;--muted:#5A616B;
+  --accent:#C9500A;--on-accent:#FFFFFF;--cyan:#0B7C8E;--ok:#17864A;
+  --c-found:#5B636D;--c-struct:#2F5E99;--c-wall:#8A5A2B;--c-ele:#6B45C9;--c-hid:#1F5FC2;--c-fin:#B0346A;--c-can:#8F6A00;
+  --m-ground:#D8D2C6;--m-found:#9AA1A9;--m-struct:#6E8FBD;--m-wall:#C9703F;--m-plaster:#FBFAF7;--m-glass:#8CC3D1;--m-wood:#9A6A3C;--m-ele:#7A4FE0;--m-hid:#2B74E6;
+  --grid:rgba(22,24,28,.07);--shadow:0 18px 50px rgba(22,24,28,.16);
+  --display:'Space Grotesk',system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D0F12;--surface:#15181D;--surface2:#21252C;--line:#262A31;--text:#E8ECF1;--muted:#9AA3AE;
+  --accent:#FF7A1A;--on-accent:#1A0E05;--cyan:#5FD4E6;--ok:#3DDC84;
+  --c-found:#A3ABB5;--c-struct:#7FA7D9;--c-wall:#D69A6A;--c-ele:#B08CFF;--c-hid:#4D9BFF;--c-fin:#F29BC0;--c-can:#F5C518;
+  --m-ground:#1C2026;--m-found:#7C848E;--m-struct:#6F95C9;--m-wall:#B8643A;--m-plaster:#E6E2DA;--m-glass:#FFB465;--m-wood:#8A5A34;--m-ele:#B08CFF;--m-hid:#4D9BFF;
+  --grid:rgba(232,236,241,.06);--shadow:0 22px 60px rgba(0,0,0,.55);color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D0F12;--surface:#15181D;--surface2:#21252C;--line:#262A31;--text:#E8ECF1;--muted:#9AA3AE;
+  --accent:#FF7A1A;--on-accent:#1A0E05;--cyan:#5FD4E6;--ok:#3DDC84;
+  --c-found:#A3ABB5;--c-struct:#7FA7D9;--c-wall:#D69A6A;--c-ele:#B08CFF;--c-hid:#4D9BFF;--c-fin:#F29BC0;--c-can:#F5C518;
+  --m-ground:#1C2026;--m-found:#7C848E;--m-struct:#6F95C9;--m-wall:#B8643A;--m-plaster:#E6E2DA;--m-glass:#FFB465;--m-wood:#8A5A34;--m-ele:#B08CFF;--m-hid:#4D9BFF;
+  --grid:rgba(232,236,241,.06);--shadow:0 22px 60px rgba(0,0,0,.55);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+main{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;transition:background-color .35s,color .35s}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+h3{font-size:19px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:var(--accent);margin-bottom:12px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font:600 15px var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.line{border-color:var(--line);background:var(--surface);color:var(--text)}
+section{padding:72px 0}
+.head{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:32px}
+
+/* Menu */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:19px}
+.logo b{font-weight:700}.logo span span{color:var(--muted);font-weight:500}
+.nav nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--muted)}
+.nav nav a:hover{background:var(--surface2);color:var(--text)}
+.theme{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.theme .sun{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:block}:root:not([data-theme="light"]) .theme .moon{display:none}}
+:root[data-theme="dark"] .theme .sun{display:block}:root[data-theme="dark"] .theme .moon{display:none}
+
+/* Abertura em camadas */
+.hero{padding:48px 0 56px;perspective:1400px;position:relative}
+.tilt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;transform-style:preserve-3d;will-change:transform}
+.l-grid{position:absolute;inset:-80px -120px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;transform:translateZ(-120px);mask-image:radial-gradient(closest-side,#000 40%,transparent);pointer-events:none}
+.l-text{transform:translateZ(40px);display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:18px;color:var(--muted);max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.l-visual{position:relative;transform-style:preserve-3d;aspect-ratio:10/9}
+.l-photo{position:absolute;inset:0 0 8% 14%;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.l-photo img{width:100%;height:100%;object-fit:cover}
+.l-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,70%) var(--gy,20%),rgba(255,255,255,.22),transparent 60%);mix-blend-mode:screen}
+.l-phone{position:absolute;left:0;bottom:0;width:34%;transform:translateZ(90px);border-radius:22px;border:5px solid #16181C;overflow:hidden;box-shadow:var(--shadow);background:#16181C}
+.chip{position:absolute;transform:translateZ(130px);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-size:13px;animation:float 4s ease-in-out infinite}
+.chip b{font-family:var(--display);font-size:20px;display:block;line-height:1}
+.chip.a{right:-2%;top:8%}.chip.b{right:4%;bottom:14%;animation-delay:-2s}
+.chip img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+@keyframes float{50%{translate:0 -8px}}
+
+/* Maquete 3D */
+.model{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.stage{position:relative;min-height:460px;border-radius:24px;background:radial-gradient(ellipse at 50% 70%,var(--surface2),var(--surface) 70%);border:1px solid var(--line);overflow:hidden;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
+.stage.drag{cursor:grabbing}
+.stage .hint{position:absolute;left:16px;top:14px;color:var(--muted);display:flex;align-items:center;gap:8px;pointer-events:none}
+.stage .spin{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.stage .spin button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
+#world{position:absolute;left:50%;top:66%;width:0;height:0;transform-style:preserve-3d}
+.box{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:translate .65s cubic-bezier(.22,1,.36,1)}
+.box i{position:absolute;left:0;top:0;display:block;background-color:var(--c);filter:brightness(var(--sh));transition:opacity .45s,background-color .45s}
+.box.off{translate:0 -70px}.box.off i{opacity:0!important}
+.ground{--c:var(--m-ground)}.found{--c:var(--m-found)}.struct{--c:var(--m-struct)}
+.wall{--c:var(--m-wall)}.wall i{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 11px),repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 24px)}
+.ele{--c:var(--m-ele)}.hid{--c:var(--m-hid)}.glass{--c:var(--m-glass)}.wood{--c:var(--m-wood)}
+#world[data-stage="4"] .wall i{opacity:.26}
+#world[data-stage="5"] .wall{--c:var(--m-plaster)}#world[data-stage="5"] .wall i{background-image:none}
+.glass i{box-shadow:0 0 22px color-mix(in srgb,var(--m-glass) 60%,transparent)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 13px var(--body);cursor:pointer;display:flex;align-items:center;gap:8px}
+.steps button i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.steps button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.info{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;flex:1}
+.info img{width:100%;height:190px;object-fit:cover}
+.info div{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.tag{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid currentColor;align-self:flex-start;color:var(--k)}
+
+/* Trilho de obras */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 20px;margin:0 -20px;scrollbar-width:thin}
+.card{flex:0 0 min(78vw,330px);min-width:0;scroll-snap-align:start;perspective:900px}
+.card .in{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s;box-shadow:0 6px 20px rgba(0,0,0,.08);height:100%}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .tx{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--k)}
+.bar{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}.bar i{display:block;height:100%;background:var(--k)}
+.railnav{display:flex;gap:8px}.railnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+
+/* Perfis, recursos, app */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tile{perspective:900px}
+.tile .in{height:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s;transform-style:preserve-3d}
+.tile .ic{width:44px;height:44px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font:600 13px var(--mono);color:var(--accent);transform:translateZ(24px)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 32px}
+.feat li{list-style:none;display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.feat ol,.feat{margin:0;padding:0}
+.feat .n{font:600 13px var(--mono);color:var(--accent);width:26px;flex:none;padding-top:3px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.fan{position:relative;aspect-ratio:1/1;perspective:1200px}
+.fan img{position:absolute;width:40%;left:30%;top:6%;border-radius:22px;border:5px solid #16181C;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.fan img:nth-child(1){transform:translateX(-62%) rotateY(26deg) translateZ(-60px)}
+.fan img:nth-child(3){transform:translateX(62%) rotateY(-26deg) translateZ(-60px)}
+.fan img:nth-child(2){transform:translateZ(40px);z-index:2}
+.end{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:48px 28px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
+
+@media (max-width:820px){
+  .tilt,.model,.app{grid-template-columns:minmax(0,1fr)}
+  .nav nav{display:none}.theme{margin-left:auto}
+  section{padding:52px 0}.stage{min-height:380px}
+  .chip.a{right:0}.l-photo{inset:0 0 8% 8%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Obra Conceito, início">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M40 12V8H8v32h32v-4" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><path d="M24 8v17" stroke="var(--accent)" stroke-width="3"/><path d="M24 25l-5 6 5 7 5-7z" fill="var(--accent)"/></svg>
+      <span><b>obra</b><span>conceito</span></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#maquete">Maquete 3D</a><a href="#obras">Obras</a><a href="#perfis">Perfis</a><a href="#recursos">Recursos</a><a href="#app">App</a>
+    </nav>
+    <button class="theme" id="tema" aria-label="Trocar entre tema claro e escuro">
+      <svg class="moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="topo">
+<!-- 1. Abertura em camadas 3D -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="tilt" id="tilt">
+      <div class="l-grid" aria-hidden="true"></div>
+      <div class="l-text">
+        <span class="mono eyebrow" data-c="heroEtiqueta">App de acompanhamento de obras</span>
+        <h1><span data-c="heroTitulo">Sua obra no prumo,</span> <em data-c="heroDestaque">em tempo real.</em></h1>
+        <p class="lead" data-c="heroTexto">O dono acompanha cada etapa por fotos, prazo e materiais. Engenheiro, arquiteto, mestre de obras e técnico de segurança trabalham no mesmo lugar.</p>
+        <div class="cta">
+          <a class="btn solid" href="#maquete">Girar a obra em 3D</a>
+          <a class="btn line" href="#app">Ver o app</a>
+        </div>
+      </div>
+      <div class="l-visual">
+        <div class="l-photo"><img src="assets/img/render.jpg" alt="Casa moderna de dois andares pronta, ao pôr do sol"></div>
+        <img class="l-phone" data-d="assets/img/app-cliente-d.jpg" data-l="assets/img/app-cliente-l.jpg" src="assets/img/app-cliente-l.jpg" alt="Tela do app com o avanço da obra">
+        <div class="chip a"><span class="dot"></span><span><b>62%</b><span class="muted">concluído · exemplo</span></span></div>
+        <div class="chip b"><img src="assets/img/alvenaria.jpg" alt=""><span><strong>Foto do mestre</strong><br><span class="muted">Alvenaria · há 14 min</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Maquete 3D que gira e se monta por etapa -->
+<section id="maquete">
+  <div class="wrap">
+    <div class="head">
+      <span class="mono eyebrow">Maquete interativa</span>
+      <h2>Gire a obra e veja cada etapa subir</h2>
+      <p class="muted">Arraste com o mouse ou com o dedo. Escolha uma etapa para montar a casa até ali, com a cor de cada frente.</p>
+    </div>
+    <div class="model">
+      <div class="stage" id="stage" tabindex="0" role="img" aria-label="Maquete 3D da casa. Arraste ou use as setas do teclado para girar.">
+        <span class="hint mono"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5M20 4v4h-4M20 12a8 8 0 0 1-14 5M4 20v-4h4"/></svg>arraste para girar</span>
+        <div id="world" data-stage="3"></div>
+        <div class="spin">
+          <button id="esq" aria-label="Girar para a esquerda"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button id="dir" aria-label="Girar para a direita"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="steps" id="steps" role="group" aria-label="Etapas da obra"></div>
+        <div class="info" id="info">
+          <img id="infoImg" src="assets/img/alvenaria.jpg" alt="">
+          <div>
+            <span class="tag" id="infoTag">ALVENARIA</span>
+            <h3 id="infoTitle">Alvenaria</h3>
+            <p class="muted" id="infoText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Obras em andamento -->
+<section id="obras">
+  <div class="wrap">
+    <div class="row" style="margin-bottom:24px">
+      <div class="head" style="margin:0">
+        <span class="mono eyebrow">Obras em andamento · exemplos</span>
+        <h2>Cada etapa registrada em foto</h2>
+      </div>
+      <div class="railnav">
+        <button id="ant" aria-label="Obras anteriores"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button id="prox" aria-label="Próximas obras"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Fotos das etapas, role para o lado"></div>
+  </div>
+</section>
+
+<!-- 4. Perfis -->
+<section id="perfis">
+  <div class="wrap">
+    <div class="head">
+      <span class="mono eyebrow">Quem usa</span>
+      <h2>Cada pessoa vê só o que precisa</h2>
+    </div>
+    <div class="grid3" id="perfisGrid"></div>
+  </div>
+</section>
+
+<!-- 5. Recursos -->
+<section id="recursos">
+  <div class="wrap">
+    <div class="head">
+      <span class="mono eyebrow">Recursos</span>
+      <h2>O que o app faz pela obra</h2>
+    </div>
+    <ol class="feat" id="feat"></ol>
+  </div>
+</section>
+
+<!-- 6. App -->
+<section id="app">
+  <div class="wrap app">
+    <div class="head" style="margin:0">
+      <span class="mono eyebrow">Tema claro e escuro</span>
+      <h2>O mesmo app no escritório e no sol do canteiro</h2>
+      <p class="muted">Troque o tema no botão do topo: o site e as telas do app mudam juntos. No celular, o app acompanha a escolha de cada pessoa.</p>
+      <div class="cta"><button class="btn line" id="tema2">Trocar o tema agora</button></div>
+    </div>
+    <div class="fan" id="fan">
+      <img data-d="assets/img/app-cronograma-d.jpg" data-l="assets/img/app-cronograma-l.jpg" src="assets/img/app-cronograma-l.jpg" alt="Tela de cronograma do app">
+      <img data-d="assets/img/app-cliente-d.jpg" data-l="assets/img/app-cliente-l.jpg" src="assets/img/app-cliente-l.jpg" alt="Tela do dono da obra">
+      <img data-d="assets/img/app-camera-d.jpg" data-l="assets/img/app-camera-l.jpg" src="assets/img/app-camera-l.jpg" alt="Tela da câmera com fantasma">
+    </div>
+  </div>
+</section>
+
+<!-- 7. Chamada final -->
+<section id="contato">
+  <div class="wrap">
+    <div class="end">
+      <span class="mono eyebrow" style="margin:0">Próximo passo</span>
+      <h2 data-c="contatoTitulo">Quer ver a sua obra aqui dentro?</h2>
+      <p class="muted" style="max-width:56ch" data-c="contatoTexto">Fale com a equipe para uma demonstração com o seu projeto.</p>
+      <p style="font-family:var(--mono);font-size:15px" id="contato-linha" hidden></p>
+      <div class="cta"><a class="btn solid" id="btn-whats" href="#maquete" hidden>Chamar no WhatsApp</a><a class="btn line" href="#maquete">Voltar para a maquete</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>Obra Conceito. Fotos geradas por IA para ilustrar obras em andamento. Nomes, percentuais e datas são exemplos.</span><a href="admin/">Área da equipe</a></div>
+</footer>
+
+<script>
+// ---------- Tema claro/escuro ----------
+const raiz = document.documentElement;
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const temaAtual = () => raiz.dataset.theme || (mq.matches ? 'dark' : 'light');
+function aplicarTelas() {
+  const d = temaAtual() === 'dark';
+  document.querySelectorAll('img[data-d]').forEach(i => { i.src = d ? i.dataset.d : i.dataset.l; });
+}
+function trocarTema() {
+  raiz.dataset.theme = temaAtual() === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('oc-tema', raiz.dataset.theme); } catch (e) {}
+  aplicarTelas();
+}
+try { const t = localStorage.getItem('oc-tema'); if (t) raiz.dataset.theme = t; } catch (e) {}
+document.getElementById('tema').onclick = trocarTema;
+document.getElementById('tema2').onclick = trocarTema;
+mq.addEventListener('change', aplicarTelas);
+new MutationObserver(aplicarTelas).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
+aplicarTelas();
+
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// ---------- Abertura: camadas inclinam com o ponteiro ----------
+(() => {
+  const hero = document.getElementById('hero'), tilt = document.getElementById('tilt');
+  let ax = 0, ay = 0, x = 0, y = 0, t0 = performance.now();
+  if (semMovimento) return;
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = hero.getBoundingClientRect();
+    ay = ((e.clientX - r.left) / r.width - .5) * 10;   // até 10° em Y
+    ax = -((e.clientY - r.top) / r.height - .5) * 8;   // até 8° em X
+    tilt.style.setProperty('--gx', (e.clientX - r.left) / r.width * 100 + '%');
+  });
+  hero.addEventListener('pointerleave', () => { ax = ay = 0; });
+  (function quadro(t) {
+    if (!temMouse) { ay = Math.sin((t - t0) / 3000) * 4; ax = Math.cos((t - t0) / 3800) * 2; } // balanço lento no toque
+    x += (ax - x) * .08; y += (ay - y) * .08;
+    tilt.style.transform = `rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
+    requestAnimationFrame(quadro);
+  })(t0);
+})();
+
+// ---------- Maquete 3D ----------
+const mundo = document.getElementById('world'), palco = document.getElementById('stage');
+function caixa(etapa, x, y, z, w, h, d, classe, so) {
+  const b = document.createElement('div');
+  b.className = 'box ' + classe; b.dataset.st = etapa; if (so) b.dataset.so = so;
+  b.style.transform = `translate3d(${x}px,${-(y + h / 2)}px,${z}px)`;
+  const faces = [[w, h, `translateZ(${d / 2}px)`, 1], [w, h, `rotateY(180deg) translateZ(${d / 2}px)`, .72],
+    [d, h, `rotateY(90deg) translateZ(${w / 2}px)`, .86], [d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, .8],
+    [w, d, `rotateX(90deg) translateZ(${h / 2}px)`, 1.14], [w, d, `rotateX(-90deg) translateZ(${h / 2}px)`, .6]];
+  for (const [fw, fh, tf, sh] of faces) {
+    const f = document.createElement('i');
+    f.style.cssText = `width:${fw}px;height:${fh}px;margin:${-fh / 2}px 0 0 ${-fw / 2}px;transform:${tf};--sh:${sh}`;
+    b.appendChild(f);
+  }
+  mundo.appendChild(b);
+}
+// terreno e fundação
+caixa(0, 0, -8, 0, 420, 8, 330, 'ground');
+caixa(1, 0, 0, 0, 300, 14, 220, 'found');
+// estrutura: pilares, lajes
+for (const px of [-134, 0, 134]) for (const pz of [-94, 94]) { caixa(2, px, 14, pz, 14, 90, 14, 'struct'); caixa(2, px, 114, pz, 14, 80, 14, 'struct'); }
+caixa(2, 0, 104, 0, 304, 10, 224, 'struct'); caixa(2, 0, 194, 0, 316, 10, 236, 'struct');
+// alvenaria: térreo e pavimento superior
+for (const [by, bh] of [[14, 90], [114, 80]]) {
+  for (const pz of [-94, 94]) { caixa(3, -67, by, pz, 120, bh, 8, 'wall'); caixa(3, 67, by, pz, 120, bh, 8, 'wall'); }
+  for (const px of [-134, 134]) caixa(3, px, by, 0, 8, bh, 174, 'wall');
+}
+// instalações (aparecem só na etapa 4, com as paredes em raio-x)
+caixa(4, -104, 14, 94, 4, 172, 4, 'ele', 4); caixa(4, -34, 14, 94, 4, 172, 4, 'ele', 4); caixa(4, -69, 150, 94, 70, 4, 4, 'ele', 4);
+caixa(4, 134, 14, -40, 4, 172, 4, 'ele', 4); caixa(4, 134, 60, 0, 4, 4, 80, 'ele', 4);
+caixa(4, 52, 14, 94, 5, 130, 5, 'hid', 4); caixa(4, 96, 14, 94, 5, 130, 5, 'hid', 4); caixa(4, 74, 62, 94, 44, 5, 5, 'hid', 4);
+caixa(4, -134, 14, 40, 5, 130, 5, 'hid', 4);
+// acabamento: vidros, porta e painel de madeira
+caixa(5, 0, 132, 99, 232, 44, 3, 'glass'); caixa(5, 62, 16, 99, 108, 82, 3, 'glass'); caixa(5, -84, 16, 99, 66, 86, 3, 'wood');
+caixa(5, 139, 132, 0, 3, 44, 120, 'glass'); caixa(5, -139, 30, 20, 3, 56, 90, 'glass');
+
+const ETAPAS = [
+  { n: 1, nome: 'Fundação', k: '--c-found', img: 'assets/img/fundacao.jpg', txt: 'Valas, armação e baldrame. O mestre fotografa a ferragem antes de concretar e o engenheiro aprova pelo app.' },
+  { n: 2, nome: 'Estrutura', k: '--c-struct', img: 'assets/img/estrutura.jpg', txt: 'Pilares, vigas e lajes. O cronograma mostra o planejado contra o real e recalcula as próximas etapas se atrasar.' },
+  { n: 3, nome: 'Alvenaria', k: '--c-wall', img: 'assets/img/alvenaria.jpg', txt: 'Paredes subindo. Cinco fotos guiadas por etapa: prumo, nível, amarração, juntas e vãos.' },
+  { n: 4, nome: 'Instalações', k: '--c-ele', img: 'assets/img/instalacoes.jpg', txt: 'Elétrica em violeta e hidráulica em azul. As fotos antes do reboco viram o manual do proprietário.' },
+  { n: 5, nome: 'Acabamento', k: '--c-fin', img: 'assets/img/acabamento.jpg', txt: 'Reboco, piso, esquadrias e pintura. A etapa aprovada com fotos libera o pagamento.' }
+];
+const passos = document.getElementById('steps'), info = document.getElementById('info');
+function etapa(n) {
+  mundo.dataset.stage = n;
+  mundo.querySelectorAll('.box').forEach(b => {
+    const st = +b.dataset.st, so = b.dataset.so;
+    b.classList.toggle('off', !(st <= n && (!so || +so === n)));
+  });
+  const e = ETAPAS[n - 1];
+  passos.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n - 1));
+  info.style.setProperty('--k', `var(${e.k})`);
+  document.getElementById('infoImg').src = e.img;
+  document.getElementById('infoImg').alt = 'Foto da etapa ' + e.nome;
+  document.getElementById('infoTag').textContent = 'ETAPA ' + n + ' DE 5';
+  document.getElementById('infoTitle').textContent = e.nome;
+  document.getElementById('infoText').textContent = e.txt;
+}
+ETAPAS.forEach(e => {
+  const b = document.createElement('button');
+  b.style.setProperty('--k', `var(${e.k})`);
+  b.innerHTML = `<i></i>${e.nome}`; b.onclick = () => etapa(e.n);
+  passos.appendChild(b);
+});
+etapa(3);
+
+// girar com mouse, toque, teclado e botões
+(() => {
+  let ry = -34, rx = -20, vy = 0, arrastando = false, ux = 0, uy = 0, parado = 0;
+  const pinta = () => {
+    const s = Math.min(1, palco.clientWidth / 560);
+    mundo.style.transform = `scale3d(${s},${s},${s}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  };
+  palco.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    arrastando = true; ux = e.clientX; uy = e.clientY; vy = 0; palco.classList.add('drag'); palco.setPointerCapture(e.pointerId);
+  });
+  palco.addEventListener('pointermove', e => {
+    if (!arrastando) return;
+    const dx = e.clientX - ux, dy = e.clientY - uy; ux = e.clientX; uy = e.clientY;
+    ry += dx * .45; vy = dx * .45;
+    if (e.pointerType !== 'touch') rx = Math.max(-62, Math.min(-6, rx - dy * .3)); // no toque, o gesto vertical rola a página
+    parado = performance.now();
+  });
+  const solta = () => { arrastando = false; palco.classList.remove('drag'); parado = performance.now(); };
+  palco.addEventListener('pointerup', solta); palco.addEventListener('pointercancel', solta);
+  palco.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { ry -= 12; parado = performance.now(); }
+    if (e.key === 'ArrowRight') { ry += 12; parado = performance.now(); }
+  });
+  document.getElementById('esq').onclick = () => { vy = -6; parado = performance.now(); };
+  document.getElementById('dir').onclick = () => { vy = 6; parado = performance.now(); };
+  (function quadro(t) {
+    if (!arrastando) {
+      ry += vy; vy *= .93;                                   // inércia
+      if (!semMovimento && t - parado > 3500) ry += .12;     // volta a girar sozinha
+    }
+    pinta(); requestAnimationFrame(quadro);
+  })(0);
+})();
+
+// ---------- Trilho de obras ----------
+const OBRAS = [
+  ['Fundação', '--c-found', 'assets/img/fundacao.jpg', 'Sobrado Jardim Sul', 34],
+  ['Estrutura', '--c-struct', 'assets/img/estrutura.jpg', 'Casa Vila Nova', 48],
+  ['Alvenaria', '--c-wall', 'assets/img/alvenaria.jpg', 'Residência Lote 12', 62],
+  ['Canteiro', '--c-can', 'assets/img/equipe.jpg', 'Residência Lote 12', 62],
+  ['Instalações', '--c-ele', 'assets/img/instalacoes.jpg', 'Casa das Palmeiras', 71],
+  ['Materiais', '--c-can', 'assets/img/material.jpg', 'Sobrado Jardim Sul', 34],
+  ['Acabamento', '--c-fin', 'assets/img/acabamento.jpg', 'Reforma Loja Centro', 88],
+  ['Fachada', '--c-wall', 'assets/img/fachada.jpg', 'Residência Lote 12', 62]
+];
+const trilho = document.getElementById('rail');
+trilho.innerHTML = OBRAS.map(([et, k, img, obra, p]) => `
+  <article class="card" style="--k:var(${k})"><div class="in" data-tilt>
+    <img src="${img}" alt="Foto da etapa ${et} na obra ${obra}" loading="lazy">
+    <div class="tx"><span class="tag">${et.toUpperCase()}</span><h3>${obra}</h3>
+      <div class="bar" role="img" aria-label="${p}% concluído"><i style="width:${p}%"></i></div>
+      <span class="muted" style="font-size:13px">${p}% concluído · exemplo</span></div>
+  </div></article>`).join('');
+document.getElementById('ant').onclick = () => trilho.scrollBy({ left: -350, behavior: 'smooth' });
+document.getElementById('prox').onclick = () => trilho.scrollBy({ left: 350, behavior: 'smooth' });
+
+// ---------- Perfis e recursos ----------
+const PERFIS = [
+  ['DO', 'Dono da obra', 'Acompanha avanço, fotos, prazo e gastos. Libera o pagamento de cada etapa.'],
+  ['EN', 'Engenheiro', 'Lança a obra, as etapas e os materiais. Aprova cronograma, notas e etapas.'],
+  ['AR', 'Arquiteto', 'Sobe o projeto e as revisões. Compara o projeto com a obra.'],
+  ['MO', 'Mestre de obras', 'Envia as cinco fotos de cada etapa, dita observações e registra o consumo.'],
+  ['TS', 'Técnico de segurança', 'Faz o checklist do dia, registra ocorrências e pode parar uma frente.'],
+  ['PE', 'Pedreiros', 'Abrem pelo QR do canteiro o passo a passo de execução da etapa, sem login.']
+];
+document.getElementById('perfisGrid').innerHTML = PERFIS.map(([s, n, d]) =>
+  `<div class="tile"><div class="in" data-tilt><span class="ic">${s}</span><h3>${n}</h3><p class="muted">${d}</p></div></div>`).join('');
+const RECURSOS = [
+  ['Câmera com fantasma', 'A foto de ontem aparece transparente na câmera. Todo dia sai o mesmo ângulo e o app monta o timelapse.'],
+  ['Diário do dia e do mês', 'Tudo o que aconteceu no canteiro em ordem de horário, com a evolução do mês.'],
+  ['Cronograma que se recalcula', 'Registrou atraso, as próximas etapas se ajustam. A previsão do tempo avisa antes.'],
+  ['Materiais por partes', 'Orçado, usado e em estoque por etapa, com alerta de compra.'],
+  ['Nota fiscal pela chave de acesso', 'O app lê os itens da nota e atualiza o estoque da etapa certa.'],
+  ['Pagamento por etapa via Pix', 'O dono libera depois que o engenheiro aprova a etapa com fotos.'],
+  ['Projeto × obra com IA', 'A foto é comparada com o projeto e a diferença aparece para o arquiteto.'],
+  ['Gêmeo digital e realidade aumentada', 'O modelo 3D ganha cor conforme o avanço. Na parede, a câmera mostra canos e fios.'],
+  ['Manual do proprietário', 'Fotos de canos e fios antes do reboco, entregues com a chave.'],
+  ['Modo canteiro', 'Funciona sem internet, aceita voz e tem botões grandes para usar de luva.']
+];
+document.getElementById('feat').innerHTML = RECURSOS.map(([t, d], i) =>
+  `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><div><h3 style="margin-bottom:4px">${t}</h3><p class="muted">${d}</p></div></li>`).join('');
+
+// ---------- Cartões que inclinam com o ponteiro ----------
+if (temMouse && !semMovimento) document.querySelectorAll('[data-tilt]').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `rotateY(${px * 12}deg) rotateX(${-py * 12}deg) translateZ(8px)`;
+  });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+});
+// leque de telas do app acompanha o ponteiro
+if (temMouse && !semMovimento) {
+  const leque = document.getElementById('fan');
+  leque.addEventListener('pointermove', e => {
+    const r = leque.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5;
+    leque.style.transform = `rotateY(${px * 14}deg)`;
+  });
+  leque.addEventListener('pointerleave', () => { leque.style.transform = ''; });
+  leque.style.transition = 'transform .3s'; leque.style.transformStyle = 'preserve-3d';
+}
+</script>
+<script type="module" src="assets/js/site.js?v=1"></script>
+</body>
+</html>
