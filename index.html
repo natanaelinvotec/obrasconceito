@@ -339,7 +339,7 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 /* ---------- Faixa amarela com foto ---------- */
 .faixa{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center;padding:0;color:#fff;isolation:isolate}
 .faixa-fotos{position:absolute;inset:-40px 0;z-index:-2}
-.faixa-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s ease-out}
+.faixa-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:0;transform:scale(1.08);transition:opacity .8s ease,transform 2.6s ease-out}
 .faixa-fotos img.on{opacity:1;transform:scale(1)}
 .faixa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(242,169,0,.94) 0%,rgba(242,169,0,.86) 42%,rgba(242,169,0,.45) 75%,rgba(242,169,0,.25) 100%);mix-blend-mode:multiply}
 .faixa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,193,7,.55),rgba(255,193,7,.15) 70%,transparent)}
@@ -1019,6 +1019,23 @@ trilho.innerHTML = OBRAS.map(([et, k, img, obra, p]) => `
   </div></article>`).join('');
 document.getElementById('ant').onclick = () => trilho.scrollBy({ left: -350, behavior: 'smooth' });
 document.getElementById('prox').onclick = () => trilho.scrollBy({ left: 350, behavior: 'smooth' });
+// Giro automático: anda um cartão a cada 3 s e volta ao começo no fim.
+// Para quando a pessoa passa o mouse, toca ou usa as setas, e volta sozinho 5 s depois.
+(() => {
+  if (semMovimento) return;
+  let pausa = 0;
+  const passo = () => (trilho.querySelector('.card')?.offsetWidth || 340) + 16;
+  setInterval(() => {
+    if (Date.now() < pausa || document.hidden) return;
+    const r = trilho.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const fim = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 8;
+    trilho.scrollTo({ left: fim ? 0 : trilho.scrollLeft + passo(), behavior: 'smooth' });
+  }, 3000);
+  const segura = () => { pausa = Date.now() + 5000; };
+  ['pointerenter', 'pointerdown', 'wheel', 'focusin', 'touchstart'].forEach(ev => trilho.addEventListener(ev, segura, { passive: true }));
+  trilho.addEventListener('pointermove', segura, { passive: true });
+  document.querySelectorAll('#ant,#prox').forEach(b => b.addEventListener('click', segura));
+})();
 
 // ---------- Perfis e recursos ----------
 // Galeria de perfis: [grupo do filtro, etiqueta, nome, o que faz no app, foto]
@@ -1048,12 +1065,12 @@ document.querySelectorAll('.galeria-filtro button').forEach(b => b.addEventListe
     requestAnimationFrame(() => fotos.forEach((el, i) => setTimeout(() => el.classList.remove('sumindo'), i * 60)));
   }, 320);
 }));
-// Faixa amarela: troca a foto a cada 6 s e anda um pouco mais devagar que a página (paralaxe)
+// Faixa amarela: troca a foto a cada 2 s e anda um pouco mais devagar que a página (paralaxe)
 (() => {
   const fotos = [...document.querySelectorAll('.faixa-fotos img')], pontos = [...document.querySelectorAll('.faixa-pontos button')];
   let atual = 0, timer;
   const ir = (i) => { atual = i; fotos.forEach((f, k) => f.classList.toggle('on', k === i)); pontos.forEach((p, k) => p.classList.toggle('on', k === i)); };
-  const tocar = () => { clearInterval(timer); if (!semMovimento) timer = setInterval(() => ir((atual + 1) % fotos.length), 6000); };
+  const tocar = () => { clearInterval(timer); if (!semMovimento) timer = setInterval(() => ir((atual + 1) % fotos.length), 2000); };
   pontos.forEach((p, i) => p.addEventListener('click', () => { ir(i); tocar(); }));
   tocar();
   const faixa = document.getElementById('faixa'), camada = faixa.querySelector('.faixa-fotos');
