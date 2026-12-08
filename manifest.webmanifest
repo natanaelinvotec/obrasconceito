@@ -1,0 +1,22 @@
+{
+  "name": "Obras Conceito",
+  "short_name": "Obras Conceito",
+  "description": "Acompanhe a obra em tempo real: fotos de cada etapa, cronograma, materiais e notas fiscais.",
+  "id": "./admin/",
+  "start_url": "./admin/?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0D0F12",
+  "theme_color": "#0D0F12",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Diário e fotos", "url": "./admin/#diario", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Cronograma", "url": "./admin/#etapas", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

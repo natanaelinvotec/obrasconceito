@@ -6,6 +6,11 @@
 <title>Obras Conceito — acompanhamento de obras em tempo real</title>
 <meta name="description" content="App para o dono acompanhar a obra em tempo real: fotos de cada etapa, cronograma, materiais e notas fiscais. Engenheiro, arquiteto, mestre de obras e técnico de segurança no mesmo lugar.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0D0F12">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Obras Conceito">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -226,6 +231,41 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 .js-reveal [data-reveal].on{opacity:1;transform:none}
 /* barra de progresso de leitura */
 .progresso{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:40;box-shadow:0 0 12px var(--glow)}
+
+/* ---------- Instaladores e login ---------- */
+.entrar-topo{min-height:40px;padding:0 18px;font-size:14px}
+.instalar{display:flex;flex-direction:column;gap:12px;margin-top:8px;padding:18px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 9%,var(--surface)),var(--surface) 70%)}
+.lojas{display:flex;flex-wrap:wrap;gap:10px}
+.loja{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px 8px 12px;border-radius:14px;border:1px solid #2A2F37;background:#0D0F12;color:#fff;cursor:pointer;font:inherit;text-align:left;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.loja svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.loja[data-sistema="ios"] svg{fill:currentColor;stroke:none}
+.loja small{display:block;font-size:11px;opacity:.75;line-height:1.1}.loja b{font-size:15px;line-height:1.2}
+.loja::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s}
+.loja:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--glow)}.loja:hover::after{transform:translateX(130%)}
+.loja.instalado{border-color:var(--ok)}
+.login-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center}
+.vantagens{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.vantagens li{display:flex;gap:10px;align-items:flex-start}
+.vantagens li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:var(--grad);box-shadow:0 4px 10px -3px var(--glow)}
+.login{position:relative;display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow),0 40px 80px -40px var(--glow)}
+.login::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.login-topo{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.login-topo b{display:block;font-family:var(--display);font-size:19px}.login-topo span{font-size:13px}
+.login label{font-size:13px;font-weight:600;margin-top:6px}
+.login input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:500 15px var(--body);transition:border-color .2s,box-shadow .2s}
+.login input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.senha{position:relative}.senha input{padding-right:52px}
+.senha button{position:absolute;right:4px;top:2px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:10px}
+.login .btn{margin-top:10px;width:100%}
+.login-msg{min-height:20px;margin:4px 0 0;font-size:13px;color:#C0392B}.login-msg.ok{color:var(--ok)}
+.login-rodape{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.login-rodape a,.link{color:var(--accent);font:600 13px var(--body);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.login-rodape a:hover,.link:hover{text-decoration:underline}
+.janela{border:0;border-radius:22px;padding:0;max-width:min(440px,92vw);background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.janela::backdrop{background:rgba(13,15,18,.6);backdrop-filter:blur(4px)}
+.janela form{padding:26px;display:flex;flex-direction:column;gap:14px}
+.janela ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;line-height:1.5}
+@media (max-width:820px){.login-grid{grid-template-columns:minmax(0,1fr)}.entrar-topo{margin-left:auto}.theme{margin-left:0}.loja{flex:1 1 150px}}
 @media (max-width:820px){
   .tilt,.model,.app{grid-template-columns:minmax(0,1fr)}
   .nav nav{display:none}.theme{margin-left:auto}
@@ -246,8 +286,9 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
       <span><b>obras</b><span>conceito</span></span>
     </a>
     <nav aria-label="Seções">
-      <a href="#maquete">Maquete 3D</a><a href="#obras">Obras</a><a href="#perfis">Perfis</a><a href="#recursos">Recursos</a><a href="#app">App</a>
+      <a href="#maquete">Maquete 3D</a><a href="#obras">Obras</a><a href="#perfis">Perfis</a><a href="#recursos">Recursos</a><a href="#app">App</a><a href="#entrar">Entrar</a>
     </nav>
+    <a class="btn solid entrar-topo" href="#entrar">Entrar</a>
     <button class="theme" id="tema" aria-label="Trocar entre tema claro e escuro">
       <svg class="moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
@@ -361,6 +402,15 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
       <h2>O mesmo app no escritório e no sol do canteiro</h2>
       <p class="muted">Troque o tema no botão do topo: o site e as telas do app mudam juntos. No celular, o app acompanha a escolha de cada pessoa.</p>
       <div class="cta"><button class="btn line" id="tema2">Trocar o tema agora</button></div>
+      <div class="instalar">
+        <span class="mono eyebrow" style="margin:0">Instale o app</span>
+        <div class="lojas">
+          <button class="loja" type="button" data-sistema="android"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 9h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM7 8a5 5 0 0 1 10 0M9 5L8 3M15 5l1-2M10 18v3M14 18v3M5 10v5M19 10v5"/><circle cx="10" cy="6.5" r=".6"/><circle cx="14" cy="6.5" r=".6"/></svg><span><small>Instalar no</small><b>Android</b></span></button>
+          <button class="loja" type="button" data-sistema="ios"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 3c-1.2.1-2.6.8-3.3 1.8-.7.8-1.2 2-1 3.2 1.3.1 2.6-.7 3.4-1.7.7-.9 1.1-2.1.9-3.3zM19.5 16.6c-.6 1.3-.8 1.8-1.5 2.9-1 1.5-2.4 3.3-4.1 3.3-1.5 0-1.9-1-4-1s-2.5 1-4 1c-1.7 0-3-1.6-4-3.2C-.9 15.4.5 9.6 4.6 9.4c1.5-.1 2.6 1 3.9 1s2.3-1.1 4.1-1c1.3 0 2.7.6 3.6 1.7-3.2 1.8-2.7 6.3.3 7.5z" transform="translate(2.2 0) scale(.85)"/></svg><span><small>Instalar no</small><b>iPhone e iPad</b></span></button>
+          <button class="loja" type="button" data-sistema="pc"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg><span><small>Instalar no</small><b>Computador</b></span></button>
+        </div>
+        <p class="muted" style="font-size:13px;margin:0">O app abre direto no painel, ocupa a tela toda e fica com ícone próprio. Sem loja e sem download pesado.</p>
+      </div>
     </div>
     <div data-reveal class="fan" id="fan">
       <img data-d="assets/img/app-cronograma-d.jpg" data-l="assets/img/app-cronograma-l.jpg" src="assets/img/app-cronograma-l.jpg" alt="Tela de cronograma do app">
@@ -369,6 +419,51 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
     </div>
   </div>
 </section>
+
+<!-- 6b. Entrar: login para trabalhar online -->
+<section id="entrar">
+  <div class="wrap login-grid">
+    <div data-reveal class="head" style="margin:0">
+      <span class="mono eyebrow">Área da equipe e do cliente</span>
+      <h2>Entre e trabalhe online</h2>
+      <p class="muted">Engenheiro, arquiteto, mestre de obras, técnico de segurança e dono da obra entram com o e-mail cadastrado pelo administrador. Funciona no navegador do computador e do celular, sem instalar nada.</p>
+      <ul class="vantagens">
+        <li>Fotos da etapa direto da câmera do celular</li>
+        <li>Cronograma, materiais e notas fiscais atualizados na hora</li>
+        <li>Cada pessoa vê só o que o perfil dela permite</li>
+      </ul>
+    </div>
+    <form data-reveal class="login" id="formEntrar" novalidate>
+      <div class="login-topo">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none"><path d="M40 12V8H8v32h32v-4" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><path d="M24 8v17" stroke="var(--accent)" stroke-width="3"/><path d="M24 25l-5 6 5 7 5-7z" fill="var(--accent)"/></svg>
+        <div><b>Entrar no Obras Conceito</b><span class="muted">Use o e-mail e a senha do seu acesso</span></div>
+      </div>
+      <label for="entrarEmail">E-mail</label>
+      <input id="entrarEmail" name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com.br">
+      <label for="entrarSenha">Senha</label>
+      <div class="senha">
+        <input id="entrarSenha" name="senha" type="password" autocomplete="current-password" required minlength="6" placeholder="Sua senha">
+        <button type="button" id="verSenha" aria-label="Mostrar a senha" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <p class="login-msg" id="entrarMsg" role="alert"></p>
+      <button class="btn solid" type="submit" id="entrarBtn">Entrar</button>
+      <div class="login-rodape">
+        <button type="button" class="link" id="esqueciSenha">Esqueci a senha</button>
+        <a href="admin/">Abrir o painel completo</a>
+      </div>
+      <p class="muted" style="font-size:12px;margin:0">Ainda não tem acesso? Peça ao administrador da obra para cadastrar o seu e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<!-- Janela com o passo a passo de instalação -->
+<dialog id="janelaInstalar" class="janela">
+  <form method="dialog">
+    <h3 id="instTitulo">Instalar o app</h3>
+    <ol id="instPassos"></ol>
+    <button class="btn solid" value="ok">Entendi</button>
+  </form>
+</dialog>
 
 <!-- 7. Chamada final -->
 <section id="contato">
@@ -807,6 +902,56 @@ if (temMouse && !semMovimento) {
   leque.style.transition = 'transform .3s'; leque.style.transformStyle = 'preserve-3d';
 }
 
+
+// ---------- Instalar o app (Android, iPhone e computador) ----------
+(() => {
+  let pedido = null;   // evento do navegador que permite instalar com um toque (Chrome e Edge)
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedido = e; });
+  addEventListener('appinstalled', () => { pedido = null; document.querySelectorAll('.loja').forEach(b => b.classList.add('instalado')); });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  const ua = navigator.userAgent, ehIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const PASSOS = {
+    ios: ['Instalar no iPhone e iPad', ['Abra este site no <b>Safari</b>.', 'Toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).', 'Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.', 'Abra o <b>Obras Conceito</b> pelo novo ícone e entre com seu e-mail.']],
+    android: ['Instalar no Android', ['Abra este site no <b>Chrome</b>.', 'Toque no menu <b>⋮</b> no canto de cima.', 'Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).', 'Abra o <b>Obras Conceito</b> pelo novo ícone e entre com seu e-mail.']],
+    pc: ['Instalar no computador', ['Abra este site no <b>Chrome</b> ou no <b>Edge</b> (Windows ou Mac).', 'Clique no ícone de <b>instalar</b> no fim da barra de endereço (um monitor com uma seta).', 'Confirme em <b>Instalar</b>.', 'O app abre numa janela própria e fica no menu Iniciar ou no Launchpad.']]
+  };
+  const janela = document.getElementById('janelaInstalar');
+  const mostrar = (k) => {
+    const [t, passos] = PASSOS[k];
+    document.getElementById('instTitulo').textContent = t;
+    document.getElementById('instPassos').innerHTML = passos.map(p => `<li>${p}</li>`).join('');
+    janela.showModal();
+  };
+  document.querySelectorAll('.loja').forEach(b => b.addEventListener('click', async () => {
+    const k = b.dataset.sistema;
+    // No iPhone a Apple só permite instalar pelo Safari: mostra o passo a passo.
+    if (k !== 'ios' && pedido && !ehIOS) {
+      pedido.prompt();
+      const { outcome } = await pedido.userChoice;
+      if (outcome === 'accepted') pedido = null;
+      return;
+    }
+    mostrar(k);
+  }));
+})();
+
+// ---------- Entrar: login (o Firebase carrega pelo assets/js/login.js no site publicado) ----------
+(() => {
+  const form = document.getElementById('formEntrar'), msg = document.getElementById('entrarMsg');
+  const ver = document.getElementById('verSenha'), senha = document.getElementById('entrarSenha');
+  ver.onclick = () => { const v = senha.type === 'password'; senha.type = v ? 'text' : 'password'; ver.setAttribute('aria-pressed', v); ver.setAttribute('aria-label', v ? 'Esconder a senha' : 'Mostrar a senha'); };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (typeof window.obrasEntrar === 'function') window.obrasEntrar(form.email.value.trim(), senha.value);
+    else { msg.className = 'login-msg'; msg.textContent = 'O login funciona no site publicado: natanaelinvotec.github.io/obrasconceito'; }
+  });
+  document.getElementById('esqueciSenha').onclick = () => {
+    if (typeof window.obrasEsqueci === 'function') window.obrasEsqueci(form.email.value.trim());
+    else { msg.className = 'login-msg'; msg.textContent = 'O login funciona no site publicado: natanaelinvotec.github.io/obrasconceito'; }
+  };
+})();
+
 // ---------- Dinâmica: entrada ao rolar, barra de progresso e botões magnéticos ----------
 (() => {
   const barra = document.getElementById('progresso');
@@ -827,5 +972,6 @@ if (temMouse && !semMovimento) {
 })();
 </script>
 <script type="module" src="assets/js/site.js?v=2"></script>
+<script type="module" src="assets/js/login.js?v=1"></script>
 </body>
 </html>
