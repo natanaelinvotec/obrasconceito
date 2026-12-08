@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Obras Conceito">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/render.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: abertura em camadas 3D que inclinam com o ponteiro; maquete da obra que gira e se monta por etapa;
@@ -234,6 +236,9 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 
 
 
+/* ---------- Desempenho ---------- */
+#perfis,#recursos,#app,#entrar,#contato{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.dorme,.dorme *,.dorme *::before,.dorme *::after{animation-play-state:paused!important}
 /* ---------- Mosaico de recursos ---------- */
 .mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(250px,auto);gap:14px;
   grid-template-areas:"a a b c" "a a d e" "f f g g" "h i i j"}
@@ -459,10 +464,10 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
         </div>
       </div>
       <div class="l-visual">
-        <div class="l-photo fx-img"><img src="assets/img/render.jpg" alt="Casa moderna de dois andares pronta, ao pôr do sol"></div>
-        <img class="l-phone" data-d="assets/img/app-cliente-d.jpg" data-l="assets/img/app-cliente-l.jpg" src="assets/img/app-cliente-l.jpg" alt="Tela do app com o avanço da obra">
+        <div class="l-photo fx-img"><img fetchpriority="high" decoding="async" src="assets/img/render.webp" alt="Casa moderna de dois andares pronta, ao pôr do sol"></div>
+        <img fetchpriority="high" decoding="async" class="l-phone" data-d="assets/img/app-cliente-d.webp" data-l="assets/img/app-cliente-l.webp" src="assets/img/app-cliente-l.webp" alt="Tela do app com o avanço da obra">
         <div class="chip a"><span class="dot"></span><span><b>62%</b><span class="muted">concluído · exemplo</span></span></div>
-        <div class="chip b"><img src="assets/img/alvenaria.jpg" alt=""><span><strong>Foto do mestre</strong><br><span class="muted">Alvenaria · há 14 min</span></span></div>
+        <div class="chip b"><img loading="lazy" decoding="async" src="assets/img/alvenaria.webp" alt=""><span><strong>Foto do mestre</strong><br><span class="muted">Alvenaria · há 14 min</span></span></div>
       </div>
     </div>
   </div>
@@ -488,7 +493,7 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
       <div class="panel">
         <div class="steps" id="steps" role="group" aria-label="Etapas da obra"></div>
         <div class="info" id="info">
-          <div class="fx-img"><img id="infoImg" src="assets/img/alvenaria.jpg" alt="">
+          <div class="fx-img"><img loading="lazy" decoding="async" id="infoImg" src="assets/img/alvenaria.webp" alt="">
           </div>
           <div>
             <span class="tag" id="infoTag">ALVENARIA</span>
@@ -521,8 +526,8 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 <!-- 4. Perfis -->
 <section class="faixa" id="faixa" aria-label="Obras Conceito no canteiro">
   <div class="faixa-fotos" aria-hidden="true">
-    <img class="on" src="assets/img/banda-parafusadeira.jpg" alt="">
-    <img src="assets/img/banda-drone.jpg" alt="">
+    <img loading="lazy" decoding="async" class="on" src="assets/img/banda-parafusadeira.webp" alt="">
+    <img loading="lazy" decoding="async" src="assets/img/banda-drone.webp" alt="">
   </div>
   <div class="wrap faixa-texto" data-reveal>
     <span class="mono">Trabalhando com a gente</span>
@@ -577,9 +582,9 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
       </div>
     </div>
     <div data-reveal class="fan" id="fan">
-      <img data-d="assets/img/app-cronograma-d.jpg" data-l="assets/img/app-cronograma-l.jpg" src="assets/img/app-cronograma-l.jpg" alt="Tela de cronograma do app">
-      <img data-d="assets/img/app-cliente-d.jpg" data-l="assets/img/app-cliente-l.jpg" src="assets/img/app-cliente-l.jpg" alt="Tela do dono da obra">
-      <img data-d="assets/img/app-camera-d.jpg" data-l="assets/img/app-camera-l.jpg" src="assets/img/app-camera-l.jpg" alt="Tela da câmera com fantasma">
+      <img loading="lazy" decoding="async" data-d="assets/img/app-cronograma-d.webp" data-l="assets/img/app-cronograma-l.webp" src="assets/img/app-cronograma-l.webp" alt="Tela de cronograma do app">
+      <img loading="lazy" decoding="async" data-d="assets/img/app-cliente-d.webp" data-l="assets/img/app-cliente-l.webp" src="assets/img/app-cliente-l.webp" alt="Tela do dono da obra">
+      <img loading="lazy" decoding="async" data-d="assets/img/app-camera-d.webp" data-l="assets/img/app-camera-l.webp" src="assets/img/app-camera-l.webp" alt="Tela da câmera com fantasma">
     </div>
   </div>
 </section>
@@ -933,11 +938,11 @@ caixa(4, -110, 0, 128, 6, 4, 50, 'hid', 4);
 caixa(5, 130, P0, 72, 130, 30, 2, 'glass');
 
 const ETAPAS = [
-  { n: 1, nome: 'Fundação', k: '--c-found', img: 'assets/img/fundacao.jpg', txt: 'Valas, armação e baldrame. O mestre fotografa a ferragem antes de concretar e o engenheiro aprova pelo app.' },
-  { n: 2, nome: 'Estrutura', k: '--c-struct', img: 'assets/img/estrutura.jpg', txt: 'Pilares, vigas e lajes. O cronograma mostra o planejado contra o real e recalcula as próximas etapas se atrasar.' },
-  { n: 3, nome: 'Alvenaria', k: '--c-wall', img: 'assets/img/alvenaria.jpg', txt: 'Paredes subindo. Cinco fotos guiadas por etapa: prumo, nível, amarração, juntas e vãos.' },
-  { n: 4, nome: 'Instalações', k: '--c-ele', img: 'assets/img/instalacoes.jpg', txt: 'Elétrica em violeta e hidráulica em azul. As fotos antes do reboco viram o manual do proprietário.' },
-  { n: 5, nome: 'Acabamento', k: '--c-fin', img: 'assets/img/acabamento.jpg', txt: 'Reboco, piso, esquadrias e pintura. A etapa aprovada com fotos libera o pagamento.' }
+  { n: 1, nome: 'Fundação', k: '--c-found', img: 'assets/img/fundacao.webp', txt: 'Valas, armação e baldrame. O mestre fotografa a ferragem antes de concretar e o engenheiro aprova pelo app.' },
+  { n: 2, nome: 'Estrutura', k: '--c-struct', img: 'assets/img/estrutura.webp', txt: 'Pilares, vigas e lajes. O cronograma mostra o planejado contra o real e recalcula as próximas etapas se atrasar.' },
+  { n: 3, nome: 'Alvenaria', k: '--c-wall', img: 'assets/img/alvenaria.webp', txt: 'Paredes subindo. Cinco fotos guiadas por etapa: prumo, nível, amarração, juntas e vãos.' },
+  { n: 4, nome: 'Instalações', k: '--c-ele', img: 'assets/img/instalacoes.webp', txt: 'Elétrica em violeta e hidráulica em azul. As fotos antes do reboco viram o manual do proprietário.' },
+  { n: 5, nome: 'Acabamento', k: '--c-fin', img: 'assets/img/acabamento.webp', txt: 'Reboco, piso, esquadrias e pintura. A etapa aprovada com fotos libera o pagamento.' }
 ];
 const passos = document.getElementById('steps'), info = document.getElementById('info');
 function etapa(n) {
@@ -1000,19 +1005,19 @@ etapa(3);
 
 // ---------- Trilho de obras ----------
 const OBRAS = [
-  ['Fundação', '--c-found', 'assets/img/fundacao.jpg', 'Sobrado Jardim Sul', 34],
-  ['Estrutura', '--c-struct', 'assets/img/estrutura.jpg', 'Casa Vila Nova', 48],
-  ['Alvenaria', '--c-wall', 'assets/img/alvenaria.jpg', 'Residência Lote 12', 62],
-  ['Canteiro', '--c-can', 'assets/img/equipe.jpg', 'Residência Lote 12', 62],
-  ['Instalações', '--c-ele', 'assets/img/instalacoes.jpg', 'Casa das Palmeiras', 71],
-  ['Materiais', '--c-can', 'assets/img/material.jpg', 'Sobrado Jardim Sul', 34],
-  ['Acabamento', '--c-fin', 'assets/img/acabamento.jpg', 'Reforma Loja Centro', 88],
-  ['Fachada', '--c-wall', 'assets/img/fachada.jpg', 'Residência Lote 12', 62]
+  ['Fundação', '--c-found', 'assets/img/fundacao.webp', 'Sobrado Jardim Sul', 34],
+  ['Estrutura', '--c-struct', 'assets/img/estrutura.webp', 'Casa Vila Nova', 48],
+  ['Alvenaria', '--c-wall', 'assets/img/alvenaria.webp', 'Residência Lote 12', 62],
+  ['Canteiro', '--c-can', 'assets/img/equipe.webp', 'Residência Lote 12', 62],
+  ['Instalações', '--c-ele', 'assets/img/instalacoes.webp', 'Casa das Palmeiras', 71],
+  ['Materiais', '--c-can', 'assets/img/material.webp', 'Sobrado Jardim Sul', 34],
+  ['Acabamento', '--c-fin', 'assets/img/acabamento.webp', 'Reforma Loja Centro', 88],
+  ['Fachada', '--c-wall', 'assets/img/fachada.webp', 'Residência Lote 12', 62]
 ];
 const trilho = document.getElementById('rail');
 trilho.innerHTML = OBRAS.map(([et, k, img, obra, p]) => `
   <article class="card" style="--k:var(${k})"><div class="in" data-tilt>
-    <div class="fx-img"><img src="${img}" alt="Foto da etapa ${et} na obra ${obra}" loading="lazy"></div>
+    <div class="fx-img"><img decoding="async" src="${img}" alt="Foto da etapa ${et} na obra ${obra}" loading="lazy"></div>
     <div class="tx"><span class="tag">${et.toUpperCase()}</span><h3>${obra}</h3>
       <div class="bar" role="img" aria-label="${p}% concluído"><i style="width:${p}%"></i></div>
       <span class="muted" style="font-size:13px">${p}% concluído · exemplo</span></div>
@@ -1040,18 +1045,18 @@ document.getElementById('prox').onclick = () => trilho.scrollBy({ left: 350, beh
 // ---------- Perfis e recursos ----------
 // Galeria de perfis: [grupo do filtro, etiqueta, nome, o que faz no app, foto]
 const PERFIS = [
-  ['escritorio', 'Escritório', 'Engenheiro', 'Lança a obra, as etapas e os materiais. Aprova cronograma, notas fiscais e etapas.', 'p-engenheira.jpg'],
-  ['escritorio', 'Escritório', 'Arquiteto', 'Sobe o projeto e as revisões e compara o projeto com o que está sendo construído.', 'p-arquiteto.jpg'],
-  ['canteiro', 'Canteiro', 'Mestre de obras', 'Envia as cinco fotos de cada etapa, dita observações e registra o consumo de material.', 'p-mestre.jpg'],
-  ['canteiro', 'Canteiro', 'Técnico de segurança', 'Faz o checklist do dia, registra ocorrências e pode parar uma frente de trabalho.', 'p-tecnica.jpg'],
-  ['canteiro', 'Canteiro', 'Pedreiros', 'Abrem pelo QR do canteiro o passo a passo de execução da etapa, sem precisar de login.', 'p-pedreiros.jpg'],
-  ['cliente', 'Cliente', 'Dono da obra', 'Acompanha avanço, fotos, prazo e gastos, e libera o pagamento de cada etapa.', 'fachada.jpg'],
-  ['cliente', 'Equipe', 'Marketing', 'Escolhe as melhores fotos da obra e atualiza o site e o portfólio pelo painel.', 'render.jpg'],
-  ['cliente', 'Sob medida', 'Perfil personalizado', 'O administrador marca módulo por módulo o que cada pessoa pode ver ou editar.', 'acabamento.jpg', 'extra']
+  ['escritorio', 'Escritório', 'Engenheiro', 'Lança a obra, as etapas e os materiais. Aprova cronograma, notas fiscais e etapas.', 'p-engenheira.webp'],
+  ['escritorio', 'Escritório', 'Arquiteto', 'Sobe o projeto e as revisões e compara o projeto com o que está sendo construído.', 'p-arquiteto.webp'],
+  ['canteiro', 'Canteiro', 'Mestre de obras', 'Envia as cinco fotos de cada etapa, dita observações e registra o consumo de material.', 'p-mestre.webp'],
+  ['canteiro', 'Canteiro', 'Técnico de segurança', 'Faz o checklist do dia, registra ocorrências e pode parar uma frente de trabalho.', 'p-tecnica.webp'],
+  ['canteiro', 'Canteiro', 'Pedreiros', 'Abrem pelo QR do canteiro o passo a passo de execução da etapa, sem precisar de login.', 'p-pedreiros.webp'],
+  ['cliente', 'Cliente', 'Dono da obra', 'Acompanha avanço, fotos, prazo e gastos, e libera o pagamento de cada etapa.', 'fachada.webp'],
+  ['cliente', 'Equipe', 'Marketing', 'Escolhe as melhores fotos da obra e atualiza o site e o portfólio pelo painel.', 'render.webp'],
+  ['cliente', 'Sob medida', 'Perfil personalizado', 'O administrador marca módulo por módulo o que cada pessoa pode ver ou editar.', 'acabamento.webp', 'extra']
 ];
 const galeria = document.getElementById('perfisGrid');
 galeria.innerHTML = PERFIS.map(([g, tag, n, d, img, extra]) =>
-  `<figure class="foto ${extra || ''}" data-g="${g}" tabindex="0"><img src="assets/img/${img}" alt="${n} usando o Obras Conceito" loading="lazy"><figcaption><span class="tag">${tag}</span><h3>${n}</h3><p>${d}</p></figcaption></figure>`).join('');
+  `<figure class="foto ${extra || ''}" data-g="${g}" tabindex="0"><img decoding="async" src="assets/img/${img}" alt="${n} usando o Obras Conceito" loading="lazy"><figcaption><span class="tag">${tag}</span><h3>${n}</h3><p>${d}</p></figcaption></figure>`).join('');
 // Toque abre o texto (no celular não existe "passar o mouse")
 galeria.addEventListener('click', (e) => { const f = e.target.closest('.foto'); if (!f) return; galeria.querySelectorAll('.foto.aberta').forEach(x => x !== f && x.classList.remove('aberta')); f.classList.toggle('aberta'); });
 galeria.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('foto')) e.target.click(); });
@@ -1070,7 +1075,7 @@ document.querySelectorAll('.galeria-filtro button').forEach(b => b.addEventListe
   const fotos = [...document.querySelectorAll('.faixa-fotos img')], pontos = [...document.querySelectorAll('.faixa-pontos button')];
   let atual = 0, timer;
   const ir = (i) => { atual = i; fotos.forEach((f, k) => f.classList.toggle('on', k === i)); pontos.forEach((p, k) => p.classList.toggle('on', k === i)); };
-  const tocar = () => { clearInterval(timer); if (!semMovimento) timer = setInterval(() => ir((atual + 1) % fotos.length), 2000); };
+  const tocar = () => { clearInterval(timer); if (!semMovimento) timer = setInterval(() => { if (!document.hidden && !document.getElementById('faixa').classList.contains('dorme')) ir((atual + 1) % fotos.length); }, 2000); };
   pontos.forEach((p, i) => p.addEventListener('click', () => { ir(i); tocar(); }));
   tocar();
   const faixa = document.getElementById('faixa'), camada = faixa.querySelector('.faixa-fotos');
@@ -1094,23 +1099,23 @@ const RECURSOS = [
 // Mosaico: cada recurso ganha uma "mini tela" que mostra a ideia funcionando
 const VISUAL = [
   // 01 câmera com fantasma: a foto de ontem, transparente, vai se alinhando com a de hoje
-  `<div class="v-foto"><img src="assets/img/alvenaria.jpg" alt=""><img class="fantasma" src="assets/img/alvenaria.jpg" alt=""><i class="mira"></i><span class="chip ok">Ângulo alinhado</span><span class="chip rec">● Foto 3 de 5</span></div>`,
+  `<div class="v-foto"><img loading="lazy" decoding="async" src="assets/img/alvenaria.webp" alt=""><img loading="lazy" decoding="async" class="fantasma" src="assets/img/alvenaria.webp" alt=""><i class="mira"></i><span class="chip ok">Ângulo alinhado</span><span class="chip rec">● Foto 3 de 5</span></div>`,
   // 02 diário
   `<ul class="v-diario"><li><b>07:10</b>Concreto chegou</li><li><b>09:32</b>5 fotos da alvenaria</li><li><b>14:05</b>Vistoria do técnico</li><li><b>16:40</b>Fim do dia</li></ul>`,
   // 03 cronograma
   `<div class="v-gantt"><i style="--x:0;--w:34%"></i><i style="--x:22%;--w:40%"></i><i class="atraso" style="--x:46%;--w:30%"></i><i class="move" style="--x:60%;--w:36%"></i><span class="chip warn">+2 dias, chuva</span></div>`,
   // 04 materiais
-  `<div class="v-foto escura"><img src="assets/img/material.jpg" alt=""><div class="v-estoque"><p>Bloco cerâmico<i style="--p:78%"></i></p><p>Cimento<i class="baixo" style="--p:18%"></i></p><p>Areia<i style="--p:55%"></i></p></div></div>`,
+  `<div class="v-foto escura"><img loading="lazy" decoding="async" src="assets/img/material.webp" alt=""><div class="v-estoque"><p>Bloco cerâmico<i style="--p:78%"></i></p><p>Cimento<i class="baixo" style="--p:18%"></i></p><p>Areia<i style="--p:55%"></i></p></div></div>`,
   // 05 nota fiscal
   `<div class="v-nf"><span>Chave de acesso</span><code>3526 1208 4471 0001 5500 1000 0123 4510 0012 3456</code><i class="scan"></i><span class="chip ok">12 itens no estoque</span></div>`,
   // 06 Pix
   `<div class="v-pix"><div><small>Etapa 4 · Alvenaria</small><b>Aprovada pelo engenheiro</b><span>5 fotos conferidas</span></div><button tabindex="-1">Liberar pagamento via Pix</button></div>`,
   // 07 IA projeto x obra: projeto e obra lado a lado, com a linha que divide andando
-  `<div class="v-compara"><img src="assets/img/estrutura.jpg" alt=""><img class="projeto" src="assets/img/render.jpg" alt=""><i class="divisa"></i><span class="chip esq">Projeto</span><span class="chip dir">Obra</span></div>`,
+  `<div class="v-compara"><img loading="lazy" decoding="async" src="assets/img/estrutura.webp" alt=""><img loading="lazy" decoding="async" class="projeto" src="assets/img/render.webp" alt=""><i class="divisa"></i><span class="chip esq">Projeto</span><span class="chip dir">Obra</span></div>`,
   // 08 gêmeo digital
-  `<div class="v-foto"><img src="assets/img/modelo3d.jpg" alt=""><i class="grade"></i><span class="chip ok">62% construído</span></div>`,
+  `<div class="v-foto"><img loading="lazy" decoding="async" src="assets/img/modelo3d.webp" alt=""><i class="grade"></i><span class="chip ok">62% construído</span></div>`,
   // 09 manual
-  `<div class="v-foto"><img src="assets/img/instalacoes.jpg" alt=""><span class="chip">Manual da casa · 48 fotos</span></div>`,
+  `<div class="v-foto"><img loading="lazy" decoding="async" src="assets/img/instalacoes.webp" alt=""><span class="chip">Manual da casa · 48 fotos</span></div>`,
   // 10 modo canteiro
   `<div class="v-canteiro"><span class="chip">Sem internet · salvo no celular</span><div class="botoes"><b>📷</b><b class="mic">🎙</b><b>✓</b></div></div>`
 ];
@@ -1148,6 +1153,14 @@ if (temMouse && !semMovimento) {
   leque.style.transition = 'transform .3s'; leque.style.transformStyle = 'preserve-3d';
 }
 
+
+// ---------- Desempenho: seção fora da tela fica com as animações pausadas ----------
+(() => {
+  const o = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('dorme', !e.isIntersecting)), { rootMargin: '200px' });
+  document.querySelectorAll('section, header, footer').forEach(el => o.observe(el));
+  // Atualização silenciosa: o cache mostrou a versão guardada e achou uma mais nova; recarrega se a pessoa ainda está no topo
+  navigator.serviceWorker?.addEventListener('message', (e) => { if (e.data === 'nova-versao' && scrollY < 80 && performance.now() < 8000) location.reload(); });
+})();
 
 // ---------- Instalar o app (Android, iPhone e computador) ----------
 (() => {
@@ -1217,7 +1230,7 @@ if (temMouse && !semMovimento) {
   });
 })();
 </script>
-<script type="module" src="assets/js/site.js?v=3"></script>
-<script type="module" src="assets/js/login.js?v=1"></script>
+<script type="module" src="assets/js/site.js?v=4"></script>
+<script type="module" src="assets/js/login.js?v=2"></script>
 </body>
 </html>

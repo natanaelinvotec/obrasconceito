@@ -27,15 +27,26 @@ function aplicar(c) {
   }
 }
 
-(async () => {
+// 1) Aplica na hora o que ficou guardado da última visita (sem esperar a internet).
+const GUARDA = 'oc-conteudo';
+try { const g = JSON.parse(localStorage.getItem(GUARDA) || 'null'); if (g) aplicar(g); } catch {}
+
+// 2) Com a página já desenhada e o navegador livre, confere no Firebase se mudou algo.
+//    Usa a versão "lite" do Firestore: só leitura, uma fração do tamanho da completa.
+async function atualizar() {
   if (!firebaseConfig.apiKey || firebaseConfig.apiKey === 'PREENCHER') return;
   try {
-    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js');
-    const { getFirestore, doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js');
-    const db = getFirestore(initializeApp(firebaseConfig));
-    const s = await getDoc(doc(db, 'site', 'conteudo'));
-    if (s.exists()) aplicar(s.data());
+    const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js');
+    const { getFirestore, doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-lite.js');
+    const app = getApps()[0] || initializeApp(firebaseConfig);
+    const s = await getDoc(doc(getFirestore(app), 'site', 'conteudo'));
+    if (!s.exists()) return;
+    const novo = JSON.stringify(s.data());
+    let antigo = null; try { antigo = localStorage.getItem(GUARDA); } catch {}
+    if (novo !== antigo) { aplicar(s.data()); try { localStorage.setItem(GUARDA, novo); } catch {} }
   } catch (e) {
-    console.warn('Conteúdo do painel não carregado; usando textos padrão.', e);
+    console.warn('Conteúdo do painel não carregado; usando textos guardados ou padrão.', e);
   }
-})();
+}
+const quandoLivre = (f) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 3000 }) : setTimeout(f, 1200));
+if (document.readyState === 'complete') quandoLivre(atualizar); else addEventListener('load', () => quandoLivre(atualizar));
