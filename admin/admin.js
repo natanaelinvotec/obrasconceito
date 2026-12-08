@@ -1,4 +1,4 @@
-// Painel Obra Conceito — Firebase Auth + Firestore, sem etapa de build (modelo Beli Art).
+// Painel Obras Conceito — Firebase Auth + Firestore, sem etapa de build (modelo Beli Art).
 import { initializeApp, deleteApp } from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js';
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
@@ -241,7 +241,7 @@ function lerCampos(form, campos) {
 
 
 // ───────────────────────── cadastros (CRUD genérico) ─────────────────────────
-// Etapas da obra com a cor de cada frente (identidade Obra Conceito). A cor identifica a frente; o estado usa outras cores.
+// Etapas da obra com a cor de cada frente (identidade Obras Conceito). A cor identifica a frente; o estado usa outras cores.
 const ETAPAS = ['Canteiro', 'Fundação', 'Estrutura', 'Alvenaria', 'Elétrica', 'Hidráulica', 'Cobertura', 'Acabamento'];
 const COR_ETAPA = { Canteiro: '#8F6A00', Fundação: '#5B636D', Estrutura: '#2F5E99', Alvenaria: '#8A5A2B', Elétrica: '#6B45C9', Hidráulica: '#1F5FC2', Cobertura: '#0B7C8E', Acabamento: '#B0346A' };
 const COR_ESTADO = { 'A iniciar': '#5A616B', 'Em andamento': '#0B7C8E', Atrasada: '#C9500A', Concluída: '#17864A', Planejamento: '#5A616B', Pausada: '#8F6A00', Concluída_: '#17864A' };
@@ -558,8 +558,8 @@ const SITE_PADRAO = {
   heroEtiqueta: 'App de acompanhamento de obras', heroTitulo: 'Sua obra no prumo,', heroDestaque: 'em tempo real.',
   heroTexto: 'O dono acompanha cada etapa por fotos, prazo e materiais. Engenheiro, arquiteto, mestre de obras e técnico de segurança trabalham no mesmo lugar.',
   contatoTitulo: 'Quer ver a sua obra aqui dentro?', contatoTexto: 'Fale com a equipe para uma demonstração com o seu projeto.',
-  whatsapp: '', email: '', whatsappMsg: 'Olá! Vim pelo site da Obra Conceito e quero uma demonstração.',
-  seoTitulo: 'Obra Conceito — acompanhamento de obras em tempo real',
+  whatsapp: '', email: '', whatsappMsg: 'Olá! Vim pelo site da Obras Conceito e quero uma demonstração.',
+  seoTitulo: 'Obras Conceito — acompanhamento de obras em tempo real',
   seoDescricao: 'App para o dono acompanhar a obra em tempo real: fotos de cada etapa, cronograma, materiais e notas fiscais.'
 };
 
@@ -580,7 +580,7 @@ RENDER.editor = async () => {
       </form>
       <div class="card previa" style="flex:1 1 420px">
         <h2>Prévia do site</h2>
-        <iframe id="previa" src="../" title="Prévia do site Obra Conceito" loading="lazy"></iframe>
+        <iframe id="previa" src="../" title="Prévia do site Obras Conceito" loading="lazy"></iframe>
       </div>
     </div>`;
   const form = $('#form-site');

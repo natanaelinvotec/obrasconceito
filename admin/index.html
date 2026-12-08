@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Painel Obra Conceito</title>
+<title>Painel Obras Conceito</title>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
 
 <!-- Carregando -->
 <section id="tela-carregando" class="tela tela-centro">
-  <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div>
+  <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obras</b>conceito</span></div>
   <div class="spinner" aria-label="Carregando"></div>
 </section>
 
 <!-- Primeiro acesso: cria o administrador -->
 <section id="tela-setup" class="tela tela-centro" hidden>
   <form id="form-setup" class="cartao-auth">
-    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div>
+    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obras</b>conceito</span></div>
     <h1>Primeiro acesso</h1>
     <p class="sub">Crie a conta do administrador da plataforma. Ela terá acesso completo e poderá adicionar engenheiros, arquitetos, mestres de obras, técnicos e donos de obra.</p>
     <label>Seu nome<input name="nome" required autocomplete="name"></label>
@@ -36,7 +36,7 @@
 <!-- Login -->
 <section id="tela-login" class="tela tela-centro" hidden>
   <form id="form-login" class="cartao-auth">
-    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div>
+    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obras</b>conceito</span></div>
     <h1>Entrar no painel</h1>
     <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
     <label>Senha<input name="senha" type="password" required autocomplete="current-password"></label>
@@ -49,7 +49,7 @@
 <!-- Conta sem permissão -->
 <section id="tela-sem-acesso" class="tela tela-centro" hidden>
   <div class="cartao-auth">
-    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div>
+    <div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obras</b>conceito</span></div>
     <h1>Acesso não liberado</h1>
     <p class="sub">Sua conta existe, mas ainda não tem acesso ao painel ou foi desativada. Fale com o administrador.</p>
     <button class="btn btn-secundario" type="button" data-acao="sair">Sair</button>
@@ -59,7 +59,7 @@
 <!-- Painel -->
 <div id="app" hidden>
   <aside class="lateral">
-    <a class="lateral-logo" href="../" target="_blank" rel="noopener" aria-label="Obra Conceito, abrir o site"><div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obra</b>conceito</span></div></a>
+    <a class="lateral-logo" href="../" target="_blank" rel="noopener" aria-label="Obras Conceito, abrir o site"><div class="marca"><img src="../assets/img/logo.svg" alt=""><span><b>obras</b>conceito</span></div></a>
     <nav id="menu" aria-label="Módulos do painel"></nav>
     <div class="lateral-usuario">
       <span class="avatar" id="avatar"></span>
@@ -90,6 +90,6 @@
 
 <div id="aviso" role="status" aria-live="polite"></div>
 
-<script type="module" src="admin.js?v=1"></script>
+<script type="module" src="admin.js?v=2"></script>
 </body>
 </html>

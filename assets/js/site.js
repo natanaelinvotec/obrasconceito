@@ -1,4 +1,4 @@
-// Site público Obra Conceito: aplica os textos e o contato publicados no painel (Firestore → site/conteudo).
+// Site público Obras Conceito: aplica os textos e o contato publicados no painel (Firestore → site/conteudo).
 // Se o Firebase ainda não estiver configurado ou não houver conteúdo publicado, o site fica com os textos padrão do HTML.
 import { firebaseConfig } from './firebase-config.js';
 
@@ -22,7 +22,7 @@ function aplicar(c) {
   if (partes.length) { linha.textContent = partes.join(' · '); linha.hidden = false; }
   const btn = document.getElementById('btn-whats');
   if (whats.length >= 10) {
-    btn.href = `https://wa.me/55${whats}?text=${encodeURIComponent(c.whatsappMsg || 'Olá! Vim pelo site da Obra Conceito e quero uma demonstração.')}`;
+    btn.href = `https://wa.me/55${whats}?text=${encodeURIComponent(c.whatsappMsg || 'Olá! Vim pelo site da Obras Conceito e quero uma demonstração.')}`;
     btn.target = '_blank'; btn.rel = 'noopener'; btn.hidden = false;
   }
 }

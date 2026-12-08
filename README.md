@@ -1,4 +1,4 @@
-# Obra Conceito
+# Obras Conceito
 
 Site público + painel da equipe para acompanhar obras em tempo real. Mesma arquitetura do Beli Art: HTML, CSS e JavaScript puros (sem build), Firebase Authentication + Cloud Firestore (São Paulo) e GitHub Pages.
 

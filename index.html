@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Obra Conceito — acompanhamento de obras em tempo real</title>
+<title>Obras Conceito — acompanhamento de obras em tempo real</title>
 <meta name="description" content="App para o dono acompanhar a obra em tempo real: fotos de cada etapa, cronograma, materiais e notas fiscais. Engenheiro, arquiteto, mestre de obras e técnico de segurança no mesmo lugar.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: abertura em camadas 3D que inclinam com o ponteiro; maquete da obra que gira e se monta por etapa;
-   trilho de obras em andamento; perfis; recursos; chamada final. Marca: Prumo (kit Obra Conceito). */
+   trilho de obras em andamento; perfis; recursos; chamada final. Marca: Prumo (kit Obras Conceito). */
 :root{
   --bg:#F4F2EE;--surface:#FFFFFF;--surface2:#ECE8E1;--line:#E2DED6;--text:#16181C;--muted:#5A616B;
-  --accent:#C9500A;--on-accent:#FFFFFF;--cyan:#0B7C8E;--ok:#17864A;
+  --accent:#D9520B;--on-accent:#FFFFFF;--cyan:#0A8FA3;--ok:#17864A;
+  --a1:#FF8A2B;--a2:#E8480A;--a3:#B8300B;--glow:rgba(232,72,10,.35);--grad:linear-gradient(120deg,#EE6A12 0%,#D9520B 45%,#B53A0A 100%);
+  --bg-deco:radial-gradient(900px 520px at 85% -8%,rgba(255,122,26,.16),transparent 62%),radial-gradient(700px 480px at -8% 18%,rgba(10,143,163,.10),transparent 60%);
   --c-found:#5B636D;--c-struct:#2F5E99;--c-wall:#8A5A2B;--c-ele:#6B45C9;--c-hid:#1F5FC2;--c-fin:#B0346A;--c-can:#8F6A00;
   --m-ground:#D8D2C6;--m-found:#9AA1A9;--m-struct:#6E8FBD;--m-wall:#C9703F;--m-plaster:#FBFAF7;--m-glass:#8CC3D1;--m-wood:#9A6A3C;--m-ele:#7A4FE0;--m-hid:#2B74E6;
   --grid:rgba(22,24,28,.07);--shadow:0 18px 50px rgba(22,24,28,.16);
@@ -23,6 +25,8 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0D0F12;--surface:#15181D;--surface2:#21252C;--line:#262A31;--text:#E8ECF1;--muted:#9AA3AE;
   --accent:#FF7A1A;--on-accent:#1A0E05;--cyan:#5FD4E6;--ok:#3DDC84;
+  --a1:#FFB13B;--a2:#FF7A1A;--a3:#E8480A;--glow:rgba(255,122,26,.45);--grad:linear-gradient(120deg,#FFD166 0%,#FF9A2E 35%,#FF6A13 68%,#E8480A 100%);
+  --bg-deco:radial-gradient(900px 560px at 85% -10%,rgba(255,106,19,.22),transparent 62%),radial-gradient(760px 520px at -10% 20%,rgba(95,212,230,.12),transparent 60%);
   --c-found:#A3ABB5;--c-struct:#7FA7D9;--c-wall:#D69A6A;--c-ele:#B08CFF;--c-hid:#4D9BFF;--c-fin:#F29BC0;--c-can:#F5C518;
   --m-ground:#1C2026;--m-found:#7C848E;--m-struct:#6F95C9;--m-wall:#B8643A;--m-plaster:#E6E2DA;--m-glass:#FFB465;--m-wood:#8A5A34;--m-ele:#B08CFF;--m-hid:#4D9BFF;
   --grid:rgba(232,236,241,.06);--shadow:0 22px 60px rgba(0,0,0,.55);color-scheme:dark;
@@ -30,14 +34,17 @@
 :root[data-theme="dark"]{
   --bg:#0D0F12;--surface:#15181D;--surface2:#21252C;--line:#262A31;--text:#E8ECF1;--muted:#9AA3AE;
   --accent:#FF7A1A;--on-accent:#1A0E05;--cyan:#5FD4E6;--ok:#3DDC84;
+  --a1:#FFB13B;--a2:#FF7A1A;--a3:#E8480A;--glow:rgba(255,122,26,.45);--grad:linear-gradient(120deg,#FFD166 0%,#FF9A2E 35%,#FF6A13 68%,#E8480A 100%);
+  --bg-deco:radial-gradient(900px 560px at 85% -10%,rgba(255,106,19,.22),transparent 62%),radial-gradient(760px 520px at -10% 20%,rgba(95,212,230,.12),transparent 60%);
   --c-found:#A3ABB5;--c-struct:#7FA7D9;--c-wall:#D69A6A;--c-ele:#B08CFF;--c-hid:#4D9BFF;--c-fin:#F29BC0;--c-can:#F5C518;
   --m-ground:#1C2026;--m-found:#7C848E;--m-struct:#6F95C9;--m-wall:#B8643A;--m-plaster:#E6E2DA;--m-glass:#FFB465;--m-wood:#8A5A34;--m-ele:#B08CFF;--m-hid:#4D9BFF;
   --grid:rgba(232,236,241,.06);--shadow:0 22px 60px rgba(0,0,0,.55);color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;overflow-x:clip}
 main{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;transition:background-color .35s,color .35s}
+body{margin:0;background:var(--bg-deco),var(--bg);background-attachment:fixed,scroll;color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;transition:background-color .35s,color .35s}
 img{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4.4vw,46px)}
@@ -49,10 +56,15 @@ a{color:inherit}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .eyebrow{color:var(--accent);margin-bottom:12px}
 .muted{color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font:600 15px var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.solid{background:var(--accent);color:var(--on-accent)}
-.btn.line{border-color:var(--line);background:var(--surface);color:var(--text)}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:14px;font:600 15px var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.btn:hover::after{transform:translateX(130%)}
+.btn:active{transform:scale(.96)!important}
+.btn.solid{background:var(--grad);background-size:160% 100%;color:var(--on-accent);box-shadow:0 10px 28px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.35);animation:pulso 3.2s ease-in-out infinite}
+.btn.solid:hover{box-shadow:0 16px 40px -8px var(--glow),0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);background-position:100% 0}
+@keyframes pulso{50%{box-shadow:0 14px 36px -6px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}}
+.btn.line{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(120deg,var(--line),color-mix(in srgb,var(--accent) 60%,var(--line)),var(--line)) border-box;color:var(--text)}
+.btn.line:hover{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--grad) border-box;box-shadow:0 10px 26px -10px var(--glow)}
 section{padding:72px 0}
 .head{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:32px}
 
@@ -75,11 +87,17 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .l-grid{position:absolute;inset:-80px -120px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;transform:translateZ(-120px);mask-image:radial-gradient(closest-side,#000 40%,transparent);pointer-events:none}
 .l-text{transform:translateZ(40px);display:flex;flex-direction:column;gap:20px}
 .hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:700}
-.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 em{font-style:normal;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fluxo 6s ease-in-out infinite alternate}
+@keyframes fluxo{to{background-position:100% 0}}
+.eyebrow{color:var(--accent)}
+h2{background:linear-gradient(180deg,var(--text) 55%,color-mix(in srgb,var(--text) 70%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{font-size:18px;color:var(--muted);max-width:46ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .l-visual{position:relative;transform-style:preserve-3d;aspect-ratio:10/9}
-.l-photo{position:absolute;inset:0 0 8% 14%;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.l-photo{position:absolute;inset:0 0 8% 14%;border-radius:28px;overflow:hidden;box-shadow:var(--shadow),0 30px 80px -30px var(--glow)}
+.l-photo img{transition:transform 1.2s cubic-bezier(.22,1,.36,1);animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.l-photo::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8;pointer-events:none}
 .l-photo img{width:100%;height:100%;object-fit:cover}
 .l-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,70%) var(--gy,20%),rgba(255,255,255,.22),transparent 60%);mix-blend-mode:screen}
 .l-phone{position:absolute;left:0;bottom:0;width:34%;transform:translateZ(90px);border-radius:22px;border:5px solid #16181C;overflow:hidden;box-shadow:var(--shadow);background:#16181C}
@@ -150,22 +168,82 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .end{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:48px 28px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 
+
+/* Fundo: ilustrações técnicas grandes em traço fino (estilo prancha de projeto), com paralaxe */
+body{position:relative}
+main,footer{position:relative;z-index:1}
+.bg-vetores{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden}
+.bg-vetores .ilus{position:absolute;will-change:transform;color:var(--text);opacity:.22}
+.bg-vetores svg,.l-icons svg{display:block;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.bg-vetores .ac,.l-icons .ac{stroke:var(--accent);stroke-width:1.4}
+.bg-vetores text,.l-icons text{fill:currentColor;stroke:none;font-family:var(--mono);font-size:9px;letter-spacing:.08em}
+.bg-vetores text.ac,.l-icons text.ac{fill:var(--accent)}
+.l-icons{position:absolute;right:-70px;top:-110px;transform:translateZ(-90px);pointer-events:none;color:var(--text);opacity:.24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bg-vetores .ilus{opacity:.26}:root:not([data-theme="light"]) .l-icons{opacity:.3}}
+:root[data-theme="dark"] .bg-vetores .ilus{opacity:.26}:root[data-theme="dark"] .l-icons{opacity:.3}
+@media (max-width:820px){.bg-vetores .ilus{opacity:.1}.l-icons{display:none}}
+
+/* ---------- Efeitos em imagens e cartões ---------- */
+.fx-img{position:relative;overflow:hidden}
+.fx-img img{transition:transform .9s cubic-bezier(.22,1,.36,1),filter .6s}
+.fx-img::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);transition:transform 1s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.fx-img:hover img,.card .in:hover img,.info:hover img{transform:scale(1.08);filter:saturate(1.15) contrast(1.05)}
+.fx-img:hover::after,.card .in:hover .fx-img::after{transform:translateX(130%)}
+.card .in,.tile .in,.info,.stage,.end{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+.card .in:hover,.tile .in:hover{box-shadow:0 22px 50px -18px var(--glow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.tile .in{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 55%)}
+.tile .ic{background:var(--grad);color:#fff;box-shadow:0 8px 18px -6px var(--glow)}
+.stage{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 12%,transparent),0 30px 70px -40px var(--glow)}
+.stage::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent);pointer-events:none}
+.steps button{transition:transform .2s,box-shadow .25s,background .25s}
+.steps button:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px var(--glow)}
+.steps button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 22px -8px var(--glow)}
+.steps button[aria-pressed="true"] i{background:#fff}
+.chip{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--surface) 82%,transparent)}
+.chip b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--k) 70%,#fff),var(--k));position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-100%);animation:carrega 2.6s ease-in-out infinite}
+@keyframes carrega{to{transform:translateX(100%)}}
+.end{position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface) 60%);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.end::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);animation:respira 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes respira{to{transform:translate(-60px,40px) scale(1.15)}}
+.feat li{transition:background .3s,padding .3s;border-radius:12px}
+.feat li:hover{background:color-mix(in srgb,var(--accent) 7%,transparent);padding-left:10px}
+.feat .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.fan img{transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+.fan:hover img:nth-child(1){transform:translateX(-72%) rotateY(30deg) translateZ(-40px)}
+.fan:hover img:nth-child(3){transform:translateX(72%) rotateY(-30deg) translateZ(-40px)}
+.fan:hover img:nth-child(2){transform:translateZ(80px) scale(1.04);box-shadow:0 30px 60px -20px var(--glow)}
+header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transition:transform .3s}
+.nav nav a:hover::after{transform:scaleX(1)}
+.logo svg{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover svg{transform:rotate(-8deg) scale(1.08)}
+.theme{transition:transform .3s,box-shadow .3s}.theme:hover{transform:rotate(20deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+/* entrada ao rolar: começa visível e só ganha o movimento quando o script marcar a página */
+.js-reveal [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.js-reveal [data-reveal].on{opacity:1;transform:none}
+/* barra de progresso de leitura */
+.progresso{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:40;box-shadow:0 0 12px var(--glow)}
 @media (max-width:820px){
   .tilt,.model,.app{grid-template-columns:minmax(0,1fr)}
   .nav nav{display:none}.theme{margin-left:auto}
   section{padding:52px 0}.stage{min-height:380px}
   .chip.a{right:0}.l-photo{inset:0 0 8% 8%}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js-reveal [data-reveal]{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+<div class="bg-vetores" id="bgVetores" aria-hidden="true"></div>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#topo" aria-label="Obra Conceito, início">
+    <a class="logo" href="#topo" aria-label="Obras Conceito, início">
       <svg aria-hidden="true" width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M40 12V8H8v32h32v-4" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><path d="M24 8v17" stroke="var(--accent)" stroke-width="3"/><path d="M24 25l-5 6 5 7 5-7z" fill="var(--accent)"/></svg>
-      <span><b>obra</b><span>conceito</span></span>
+      <span><b>obras</b><span>conceito</span></span>
     </a>
     <nav aria-label="Seções">
       <a href="#maquete">Maquete 3D</a><a href="#obras">Obras</a><a href="#perfis">Perfis</a><a href="#recursos">Recursos</a><a href="#app">App</a>
@@ -183,6 +261,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
   <div class="wrap">
     <div class="tilt" id="tilt">
       <div class="l-grid" aria-hidden="true"></div>
+      <div class="l-icons" id="heroIcons" aria-hidden="true"></div>
       <div class="l-text">
         <span class="mono eyebrow" data-c="heroEtiqueta">App de acompanhamento de obras</span>
         <h1><span data-c="heroTitulo">Sua obra no prumo,</span> <em data-c="heroDestaque">em tempo real.</em></h1>
@@ -193,7 +272,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
         </div>
       </div>
       <div class="l-visual">
-        <div class="l-photo"><img src="assets/img/render.jpg" alt="Casa moderna de dois andares pronta, ao pôr do sol"></div>
+        <div class="l-photo fx-img"><img src="assets/img/render.jpg" alt="Casa moderna de dois andares pronta, ao pôr do sol"></div>
         <img class="l-phone" data-d="assets/img/app-cliente-d.jpg" data-l="assets/img/app-cliente-l.jpg" src="assets/img/app-cliente-l.jpg" alt="Tela do app com o avanço da obra">
         <div class="chip a"><span class="dot"></span><span><b>62%</b><span class="muted">concluído · exemplo</span></span></div>
         <div class="chip b"><img src="assets/img/alvenaria.jpg" alt=""><span><strong>Foto do mestre</strong><br><span class="muted">Alvenaria · há 14 min</span></span></div>
@@ -205,12 +284,12 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 <!-- 2. Maquete 3D que gira e se monta por etapa -->
 <section id="maquete">
   <div class="wrap">
-    <div class="head">
+    <div data-reveal class="head">
       <span class="mono eyebrow">Maquete interativa</span>
       <h2>Gire a obra e veja cada etapa subir</h2>
       <p class="muted">Arraste com o mouse ou com o dedo. A casa está sem cobertura para você ver os cômodos por dentro. Escolha uma etapa para montar a obra até ali.</p>
     </div>
-    <div class="model">
+    <div data-reveal class="model">
       <div class="stage" id="stage" tabindex="0" role="img" aria-label="Maquete 3D da casa. Arraste ou use as setas do teclado para girar.">
         <span class="hint mono"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5M20 4v4h-4M20 12a8 8 0 0 1-14 5M4 20v-4h4"/></svg>arraste para girar</span>
         <div id="world" data-stage="3"></div>
@@ -222,7 +301,8 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
       <div class="panel">
         <div class="steps" id="steps" role="group" aria-label="Etapas da obra"></div>
         <div class="info" id="info">
-          <img id="infoImg" src="assets/img/alvenaria.jpg" alt="">
+          <div class="fx-img"><img id="infoImg" src="assets/img/alvenaria.jpg" alt="">
+          </div>
           <div>
             <span class="tag" id="infoTag">ALVENARIA</span>
             <h3 id="infoTitle">Alvenaria</h3>
@@ -247,29 +327,29 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
         <button id="prox" aria-label="Próximas obras"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <div class="rail" id="rail" tabindex="0" aria-label="Fotos das etapas, role para o lado"></div>
+    <div data-reveal class="rail" id="rail" tabindex="0" aria-label="Fotos das etapas, role para o lado"></div>
   </div>
 </section>
 
 <!-- 4. Perfis -->
 <section id="perfis">
   <div class="wrap">
-    <div class="head">
+    <div data-reveal class="head">
       <span class="mono eyebrow">Quem usa</span>
       <h2>Cada pessoa vê só o que precisa</h2>
     </div>
-    <div class="grid3" id="perfisGrid"></div>
+    <div data-reveal class="grid3" id="perfisGrid"></div>
   </div>
 </section>
 
 <!-- 5. Recursos -->
 <section id="recursos">
   <div class="wrap">
-    <div class="head">
+    <div data-reveal class="head">
       <span class="mono eyebrow">Recursos</span>
       <h2>O que o app faz pela obra</h2>
     </div>
-    <ol class="feat" id="feat"></ol>
+    <ol data-reveal class="feat" id="feat"></ol>
   </div>
 </section>
 
@@ -282,7 +362,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
       <p class="muted">Troque o tema no botão do topo: o site e as telas do app mudam juntos. No celular, o app acompanha a escolha de cada pessoa.</p>
       <div class="cta"><button class="btn line" id="tema2">Trocar o tema agora</button></div>
     </div>
-    <div class="fan" id="fan">
+    <div data-reveal class="fan" id="fan">
       <img data-d="assets/img/app-cronograma-d.jpg" data-l="assets/img/app-cronograma-l.jpg" src="assets/img/app-cronograma-l.jpg" alt="Tela de cronograma do app">
       <img data-d="assets/img/app-cliente-d.jpg" data-l="assets/img/app-cliente-l.jpg" src="assets/img/app-cliente-l.jpg" alt="Tela do dono da obra">
       <img data-d="assets/img/app-camera-d.jpg" data-l="assets/img/app-camera-l.jpg" src="assets/img/app-camera-l.jpg" alt="Tela da câmera com fantasma">
@@ -293,7 +373,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 <!-- 7. Chamada final -->
 <section id="contato">
   <div class="wrap">
-    <div class="end">
+    <div data-reveal class="end">
       <span class="mono eyebrow" style="margin:0">Próximo passo</span>
       <h2 data-c="contatoTitulo">Quer ver a sua obra aqui dentro?</h2>
       <p class="muted" style="max-width:56ch" data-c="contatoTexto">Fale com a equipe para uma demonstração com o seu projeto.</p>
@@ -305,7 +385,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 </main>
 
 <footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>Obra Conceito. Fotos geradas por IA para ilustrar obras em andamento. Nomes, percentuais e datas são exemplos.</span><a href="admin/">Área da equipe</a></div>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>Obras Conceito. Fotos geradas por IA para ilustrar obras em andamento. Nomes, percentuais e datas são exemplos.</span><a href="admin/">Área da equipe</a></div>
 </footer>
 
 <script>
@@ -331,6 +411,161 @@ aplicarTelas();
 
 const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+
+// ---------- Fundo: ilustrações técnicas grandes (estilo prancha de projeto), uma por seção ----------
+// Cada ilustração é desenhada em traço fino; um detalhe sai em laranja (classe "ac").
+const L = (pts) => 'M' + pts.map(p => p.join(' ')).join('L');
+const ILUS = {
+  // Guindaste de torre içando uma viga
+  guindaste() {
+    let d = '', ac = '';
+    d += 'M110 60V290M130 60V290';
+    for (let y = 60; y < 290; y += 20) d += `M110 ${y}L130 ${y + 20}M130 ${y}L110 ${y + 20}M110 ${y}H130`;
+    d += 'M40 60H290M110 78H290M40 72H110M40 60V72';
+    for (let x = 130; x < 290; x += 20) d += `M${x} 78L${x + 10} 60L${x + 20} 78`;
+    for (let x = 40; x < 110; x += 14) d += `M${x} 72L${x + 7} 60`;
+    d += 'M110 60L120 18L130 60M120 18L44 60M120 18L270 60';
+    d += 'M45 72h28v22h-28zM45 80h28M45 87h28';                       // contrapeso
+    d += 'M132 62h18v16h-18zM136 66h10v6h-10z';                        // cabine
+    d += 'M222 78h18v7h-18zM231 85V176M226 176h10l-5 8z';             // carrinho, cabo, gancho
+    d += 'M231 184L198 198M231 184L264 198';                           // lingas
+    ac += 'M194 198h74v12h-74zM194 204h74M206 198v12M218 198v12M230 198v12M242 198v12M254 198v12';
+    d += 'M92 290h56v8h-56zM92 290l8 8M104 290l8 8M116 290l8 8M128 290l8 8M140 290l8 8';
+    return { vb: '0 0 300 300', d, ac };
+  },
+  // Corte da casa com cotas e níveis
+  corte() {
+    let d = '', ac = '', t = '';
+    d += 'M0 220H340';
+    for (const x of [40, 270]) { d += `M${x} 220h30v20h-30z`; for (let i = 0; i < 30; i += 6) d += `M${x + i} 240l6 -20`; }
+    d += 'M40 212h260v8h-260zM40 130h290v8h-290zM40 58h290v8h-290z';
+    d += 'M40 138V212M48 138V212M292 138V212M300 138V212M40 66V130M48 66V130M292 66V130M300 66V130';
+    d += 'M292 160h8M292 196h8M40 84h8M40 116h8';                       // vãos de janela
+    for (let i = 0; i < 9; i++) d += `M${90 + i * 9} ${212 - i * 8.2}h9v-8.2`;   // escada
+    d += 'M150 138V212M152 138V212';
+    for (let i = 0; i < 6; i++) d += `M${180 + i * 12} 66V130`;          // brise
+    d += 'M20 212V138M20 130V66M14 212h12M14 138h12M14 130h12M14 66h12';
+    t += `<text x="6" y="178" transform="rotate(-90 6 178)">3,00</text><text x="6" y="102" transform="rotate(-90 6 102)">3,00</text>`;
+    for (const [y, n] of [[212, '+0,00'], [130, '+3,00'], [58, '+6,00']]) {
+      ac += `M312 ${y}l6 -7h-12z`;
+      t += `<text x="322" y="${y - 2}" class="ac">${n}</text>`;
+    }
+    return { vb: '0 0 360 250', d, ac, t };
+  },
+  // Planta baixa cotada
+  planta() {
+    let d = '', ac = '', t = '';
+    d += 'M20 30h260v180h-260zM26 36h248v168h-248z';
+    d += 'M140 36V120M146 36V120M26 120h70M118 120h28M146 120h128M200 120V204M206 120V204';
+    d += 'M96 120a22 22 0 0 1 22 -22M96 120V98';                       // portas
+    d += 'M200 150a24 24 0 0 0 -24 24M200 150h-24';
+    d += 'M60 30v6M100 30v6M60 33h40M190 204v6M250 204v6M190 207h60M274 70h6M274 110h6M277 70v40';
+    ac += 'M20 12H140M140 12H280M20 7v10M140 7v10M280 7v10';
+    t += `<text x="80" y="9" class="ac">4,80</text><text x="210" y="9" class="ac">5,60</text>`;
+    t += `<text x="62" y="80">SALA</text><text x="190" y="80">COZINHA</text><text x="80" y="170">SUÍTE</text><text x="220" y="170">BANHO</text>`;
+    d += 'M300 200l0 -24M300 176l-5 9M300 176l5 9';
+    t += `<text x="296" y="172">N</text>`;
+    return { vb: '0 0 310 220', d, ac, t };
+  },
+  // Kit de ferramentas: nível, prumo, trena e esquadro
+  ferramentas() {
+    let d = '', ac = '';
+    d += 'M20 150h260v26h-260zM135 155h30v16h-30zM40 155h14v16h-14zM246 155h14v16h-14z';
+    d += 'M150 163a3 3 0 1 0 .01 0M80 150v6M100 150v6M200 150v6M220 150v6';
+    d += 'M230 0V78';
+    ac += 'M222 78h16l-8 44zM226 78a4 4 0 0 1 8 0';
+    d += 'M38 64h56a12 12 0 0 1 12 12v34a12 12 0 0 1 -12 12h-56a12 12 0 0 1 -12 -12v-34a12 12 0 0 1 12 -12zM66 93a10 10 0 1 0 .01 0';
+    d += 'M106 112h96v8h-96zM202 108v16';
+    for (let x = 112; x < 200; x += 8) d += `M${x} 112v${x % 16 === 0 ? 5 : 3}`;
+    d += 'M190 196h96v14h-82v28h-14z';
+    for (let x = 206; x < 284; x += 8) d += `M${x} 196v5`;
+    return { vb: '0 0 300 240', d, ac };
+  },
+  // Drone escaneando a casa, com tablet
+  drone() {
+    let d = '', ac = '';
+    d += 'M140 42h40v16h-40zM140 46L112 34M180 46L208 34M140 54L112 66M180 54L208 66';
+    for (const [x, y] of [[112, 34], [208, 34], [112, 66], [208, 66]]) d += `M${x - 18} ${y}a18 5 0 1 0 36 0a18 5 0 1 0 -36 0`;
+    d += 'M160 62a4 4 0 1 0 .01 0';
+    ac += 'M160 66L92 196M160 66L228 196';
+    d += 'M92 196a68 12 0 1 0 136 0a68 12 0 1 0 -136 0';
+    d += 'M118 150h84v42h-84zM118 150l-8 -10h100l-8 10M132 162h18v14h-18zM166 162h24v30h-24z';
+    d += 'M236 30a16 16 0 0 1 16 16M236 20a26 26 0 0 1 26 26M236 10a36 36 0 0 1 36 36';
+    d += 'M10 160l88 -12l12 88l-88 12zM24 196l8 -1M24 214l10 -1.5l-2 -14M44 211l8 -1l-3 -24M62 208l8 -1l-2 -14';
+    d += 'M76 172a10 10 0 1 0 .01 0';
+    return { vb: '0 0 300 260', d, ac };
+  },
+  // Capacete conectado: obra com tecnologia
+  capacete() {
+    let d = '', ac = '';
+    d += 'M30 150a90 90 0 0 1 180 0M14 150h212v14h-212zM110 60v-8h20v8M100 66c4 30 4 60 2 84M140 66c-4 30 -4 60 -2 84';
+    d += 'M60 150c0 -36 14 -62 40 -80M180 150c0 -36 -14 -62 -40 -80';
+    d += 'M168 104H232V76H262M170 124H246V150H276M150 90H200V44H236';
+    ac += 'M262 76a5 5 0 1 0 .01 0M276 150a5 5 0 1 0 .01 0M236 44a5 5 0 1 0 .01 0';
+    d += 'M60 40a40 40 0 0 1 40 -22M50 30a52 52 0 0 1 52 -28';
+    return { vb: '0 0 290 180', d, ac };
+  }
+};
+
+function svgIlus(nome, largura) {
+  const { vb, d, ac = '', t = '' } = ILUS[nome]();
+  return `<svg viewBox="${vb}" style="width:${largura}px"><path d="${d}"/>${ac ? `<path class="ac" d="${ac}"/>` : ''}${t}</svg>`;
+}
+
+// Cada ilustração vai para um espaço que fica vazio no layout (medido na hora, a partir dos elementos da página).
+const PROPORCAO = { corte: 250 / 360, ferramentas: 240 / 300, capacete: 180 / 290, planta: 220 / 310, drone: 260 / 300 };
+const caixaDe = (sel) => { const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, d: r.right + scrollX, b: r.bottom + scrollY }; };
+function lugares(W, celular) {
+  const wrap = caixaDe('#maquete .wrap'), dir = wrap.d - 20, L = [];
+  const h = (sel) => caixaDe(sel);
+  if (celular) {
+    for (const [sec, nome] of [['#maquete .head', 'corte'], ['#perfis .head', 'capacete'], ['#recursos .head', 'planta']]) {
+      const c = h(sec); if (c) L.push({ nome, larg: 230, x: W - 140, y: c.y - 10 });
+    }
+    return L;
+  }
+  // 1) Maquete: à direita do título
+  let t = h('#maquete .head'); if (t) L.push({ nome: 'corte', larg: 380, x: dir - 380, y: t.y - 6 });
+  // 2) Obras: à esquerda das setas, apoiada em cima das fotos
+  t = h('#obras .row'); const setas = h('#obras .railnav');
+  if (t && setas) { const larg = 230; L.push({ nome: 'ferramentas', larg, x: setas.x - larg - 30, y: t.b - larg * PROPORCAO.ferramentas - 6 }); }
+  // 3) Perfis: à direita do título e no vazio ao lado da segunda fileira de cartões
+  t = h('#perfis .head'); if (t) L.push({ nome: 'capacete', larg: 330, x: dir - 330, y: t.y - 30 });
+  const cards = [...document.querySelectorAll('#perfisGrid .tile')];
+  if (cards.length) {
+    const ult = cards[cards.length - 1].getBoundingClientRect(), x0 = ult.right + scrollX + 40, livre = dir - x0;
+    if (livre > 240) { const larg = Math.min(300, livre); L.push({ nome: 'drone', larg, x: x0 + (livre - larg) / 2, y: ult.top + scrollY + ult.height / 2 - larg * PROPORCAO.drone / 2 }); }
+  }
+  // 4) Recursos: no vazio ao lado do último item da lista
+  const itens = [...document.querySelectorAll('#feat li')];
+  if (itens.length) {
+    const ult = itens[itens.length - 1].getBoundingClientRect(), x0 = ult.right + scrollX + 50, livre = dir - x0;
+    if (livre > 260) { const larg = Math.min(360, livre); L.push({ nome: 'planta', larg, x: x0 + (livre - larg) / 2, y: ult.top + scrollY - 10 }); }
+  }
+  return L;
+}
+function desenharFundo() {
+  const caixa = document.getElementById('bgVetores');
+  const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight, celular = W < 820;
+  caixa.style.height = H + 'px';
+  caixa.innerHTML = lugares(W, celular).map(({ nome, larg, x, y }, i) =>
+    `<div class="ilus" data-k="${(i % 2 ? -0.03 : 0.04)}" data-y="${y}" style="left:${x}px;top:${y}px">${svgIlus(nome, larg)}</div>`).join('');
+  moverFundo();
+}
+// Paralaxe: cada ilustração anda num ritmo diferente da página
+function moverFundo() {
+  if (semMovimento) return;
+  const meio = scrollY + innerHeight / 2;
+  document.querySelectorAll('#bgVetores .ilus').forEach(c => { const d = Math.max(-24, Math.min(24, (meio - +c.dataset.y) * +c.dataset.k)); c.style.transform = `translate3d(0,${d.toFixed(1)}px,0)`; });
+}
+addEventListener('scroll', () => requestAnimationFrame(moverFundo), { passive: true });
+let fundoT; addEventListener('resize', () => { clearTimeout(fundoT); fundoT = setTimeout(desenharFundo, 200); });
+addEventListener('load', desenharFundo);
+desenharFundo();
+
+// Abertura: o guindaste fica na camada de trás da cena 3D, atrás da foto, e inclina junto com ela
+document.getElementById('heroIcons').innerHTML = svgIlus('guindaste', 430);
 
 // ---------- Abertura: camadas inclinam com o ponteiro ----------
 (() => {
@@ -518,7 +753,7 @@ const OBRAS = [
 const trilho = document.getElementById('rail');
 trilho.innerHTML = OBRAS.map(([et, k, img, obra, p]) => `
   <article class="card" style="--k:var(${k})"><div class="in" data-tilt>
-    <img src="${img}" alt="Foto da etapa ${et} na obra ${obra}" loading="lazy">
+    <div class="fx-img"><img src="${img}" alt="Foto da etapa ${et} na obra ${obra}" loading="lazy"></div>
     <div class="tx"><span class="tag">${et.toUpperCase()}</span><h3>${obra}</h3>
       <div class="bar" role="img" aria-label="${p}% concluído"><i style="width:${p}%"></i></div>
       <span class="muted" style="font-size:13px">${p}% concluído · exemplo</span></div>
@@ -571,7 +806,26 @@ if (temMouse && !semMovimento) {
   leque.addEventListener('pointerleave', () => { leque.style.transform = ''; });
   leque.style.transition = 'transform .3s'; leque.style.transformStyle = 'preserve-3d';
 }
+
+// ---------- Dinâmica: entrada ao rolar, barra de progresso e botões magnéticos ----------
+(() => {
+  const barra = document.getElementById('progresso');
+  const prog = () => { const h = document.documentElement.scrollHeight - innerHeight; barra.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+  addEventListener('scroll', () => requestAnimationFrame(prog), { passive: true }); prog();
+  if (semMovimento || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-reveal');
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => {
+    const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('on'); else io.observe(el);
+  });
+  if (!temMouse) return;
+  // botões seguem levemente o ponteiro
+  document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+})();
 </script>
-<script type="module" src="assets/js/site.js?v=1"></script>
+<script type="module" src="assets/js/site.js?v=2"></script>
 </body>
 </html>
