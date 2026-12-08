@@ -233,6 +233,109 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
 .progresso{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:40;box-shadow:0 0 12px var(--glow)}
 
 
+
+/* ---------- Mosaico de recursos ---------- */
+.mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(250px,auto);gap:14px;
+  grid-template-areas:"a a b c" "a a d e" "f f g g" "h i i j"}
+.m1{grid-area:a}.m2{grid-area:b}.m3{grid-area:c}.m4{grid-area:d}.m5{grid-area:e}.m6{grid-area:f}.m7{grid-area:i}.m8{grid-area:g}.m9{grid-area:h}.m10{grid-area:j}
+.m{position:relative;overflow:hidden;border-radius:22px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;isolation:isolate;
+  transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,border-color .5s}
+.m::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,150,40,.18),transparent 60%)}
+.m:hover{transform:translateY(-5px);box-shadow:0 30px 60px -28px var(--glow);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.m:hover::after{opacity:1}
+.m-vis{position:relative;flex:1;min-height:130px;overflow:hidden}
+.m-txt{position:relative;z-index:2;padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px}
+.m-txt .n{font:700 12px var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-txt h3{margin:0;font-size:19px;line-height:1.2}
+.m-txt p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+/* peças com foto de fundo: o texto fica por cima da foto */
+.m1,.m4,.m8,.m9{border:0;background:#0D0F12}
+.m1 .m-vis,.m4 .m-vis,.m8 .m-vis,.m9 .m-vis{position:absolute;inset:0}
+.m1 .m-txt,.m4 .m-txt,.m8 .m-txt,.m9 .m-txt{margin-top:auto;background:linear-gradient(180deg,transparent,rgba(10,11,13,.92) 45%);padding-top:60px}
+.m1 .m-txt h3,.m4 .m-txt h3,.m8 .m-txt h3,.m9 .m-txt h3{color:#fff}
+.m1 .m-txt p,.m4 .m-txt p,.m8 .m-txt p,.m9 .m-txt p{color:#C9CDD3}
+.m1 .m-txt h3{font-size:28px}.m1 .m-txt p{font-size:16px;max-width:32em}
+.v-foto,.v-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-foto img{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.m:hover .v-foto img:not(.fantasma){transform:scale(1.07)}
+.chip{position:absolute;z-index:2;font:600 11.5px var(--body);padding:6px 10px;border-radius:999px;background:rgba(13,15,18,.72);color:#fff;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.chip.ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3DDC84;margin-right:6px;box-shadow:0 0 8px #3DDC84}
+.chip.warn{background:#C0392B;border-color:transparent}
+/* 01 fantasma */
+.v-foto .fantasma{opacity:0;mix-blend-mode:screen}
+.m1.ver .fantasma{animation:alinha 2.8s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes alinha{0%{opacity:.4;transform:translate(18px,-10px) rotate(1deg) scale(1.03)}55%{opacity:.4;transform:none}100%{opacity:0;transform:none}}
+.mira{position:absolute;inset:16%;border:0;background:
+  linear-gradient(#fff,#fff) 0 0/28px 2px,linear-gradient(#fff,#fff) 0 0/2px 28px,linear-gradient(#fff,#fff) 100% 0/28px 2px,linear-gradient(#fff,#fff) 100% 0/2px 28px,
+  linear-gradient(#fff,#fff) 0 100%/28px 2px,linear-gradient(#fff,#fff) 0 100%/2px 28px,linear-gradient(#fff,#fff) 100% 100%/28px 2px,linear-gradient(#fff,#fff) 100% 100%/2px 28px;background-repeat:no-repeat;opacity:.85}
+.m1 .chip.ok{top:18px;left:18px;opacity:0}.m1.ver .chip.ok{animation:aparece 2.8s forwards}.m1 .chip.rec{top:18px;right:18px}
+@keyframes aparece{0%,55%{opacity:0;transform:translateY(-6px)}75%,100%{opacity:1;transform:none}}
+/* 02 diário */
+.v-diario{list-style:none;margin:0;padding:22px 20px 0;display:flex;flex-direction:column;gap:0;position:relative}
+.v-diario::before{content:"";position:absolute;left:28px;top:30px;bottom:0;width:2px;background:linear-gradient(var(--accent),transparent)}
+.v-diario li{position:relative;padding:0 0 10px 26px;font-size:13.5px;color:var(--text);opacity:0;transform:translateX(-8px);animation:entra .6s forwards}
+.v-diario li::before{content:"";position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.v-diario li:nth-child(2){animation-delay:.25s}.v-diario li:nth-child(3){animation-delay:.5s}.v-diario li:nth-child(4){animation-delay:.75s}
+.v-diario b{font:600 12px var(--mono);color:var(--accent);margin-right:8px}
+@keyframes entra{to{opacity:1;transform:none}}
+/* 03 cronograma */
+.v-gantt{position:absolute;inset:22px 20px 6px;display:flex;flex-direction:column;gap:12px}
+.v-gantt i{display:block;height:14px;border-radius:7px;margin-left:var(--x);width:var(--w);background:var(--grad);opacity:.9}
+.v-gantt .atraso{background:#C0392B}
+.v-gantt .move{background:var(--surface2);border:1px dashed var(--accent);animation:empurra 3.5s ease-in-out infinite alternate}
+@keyframes empurra{to{margin-left:calc(var(--x) + 6%)}}
+.v-gantt .chip{position:static;align-self:flex-start;margin-top:4px}
+/* 04 estoque */
+.v-estoque{position:absolute;top:18px;right:18px;left:18px;display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:14px;background:rgba(13,15,18,.72);backdrop-filter:blur(8px);color:#fff;font-size:12px}
+.v-estoque p{margin:0;display:flex;flex-direction:column;gap:4px}
+.v-estoque i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.v-estoque i::after{content:"";position:absolute;inset:0;width:var(--p);background:#3DDC84;border-radius:3px;transform-origin:left;animation:enche 1.6s cubic-bezier(.22,1,.36,1)}
+.v-estoque i.baixo::after{background:#FF5A3C}
+@keyframes enche{from{transform:scaleX(0)}}
+/* 05 nota fiscal */
+.m5{background:var(--grad);border:0;color:#fff}
+.m5 .m-txt h3{color:#fff}.m5 .m-txt p{color:rgba(255,255,255,.88)}.m5 .m-txt .n{background:none;color:#fff}
+.v-nf{position:relative;margin:20px 20px 0;padding:14px;border-radius:14px;background:rgba(0,0,0,.22);overflow:hidden}
+.v-nf span{font-size:11px;opacity:.8;display:block;margin-bottom:6px}
+.v-nf code{font:600 12.5px/1.5 var(--mono);letter-spacing:.04em;color:#fff;word-spacing:4px}
+.v-nf .scan{position:absolute;left:0;right:0;height:2px;top:0;background:#fff;box-shadow:0 0 14px 3px rgba(255,255,255,.8);animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{50%{top:100%}}
+.v-nf .chip{position:static;display:inline-block;margin-top:10px}
+/* 06 pix */
+.v-pix{position:absolute;inset:22px 22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.v-pix small{display:block;font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.v-pix b{display:block;font-size:17px;margin:4px 0}.v-pix span{font-size:13px;color:var(--ok)}
+.v-pix button{border:0;border-radius:12px;padding:14px 18px;font:700 14px var(--body);color:#fff;background:#32BCAD;box-shadow:0 10px 24px -10px #32BCAD;animation:pulsa 2.2s infinite}
+@keyframes pulsa{50%{box-shadow:0 10px 34px -4px #32BCAD;transform:scale(1.03)}}
+/* 07 projeto x obra */
+.v-compara{position:absolute;inset:0}
+.v-compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-compara .projeto{clip-path:inset(0 50% 0 0);animation:corta 6s ease-in-out infinite alternate;filter:saturate(.6) contrast(1.05)}
+.v-compara .divisa{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.9);animation:anda 6s ease-in-out infinite alternate}
+@keyframes corta{from{clip-path:inset(0 72% 0 0)}to{clip-path:inset(0 28% 0 0)}}
+@keyframes anda{from{left:28%}to{left:72%}}
+.v-compara .esq{top:16px;left:16px}.v-compara .dir{top:16px;right:16px}
+.m7{background:#0D0F12;border:0}.m7 .m-vis{position:absolute;inset:0}
+.m7 .m-txt{margin-top:auto;background:linear-gradient(180deg,transparent,rgba(10,11,13,.92) 45%);padding-top:60px}.m7 .m-txt h3{color:#fff}.m7 .m-txt p{color:#C9CDD3}
+/* 08 gêmeo digital */
+.grade{position:absolute;inset:0;background:linear-gradient(rgba(255,122,26,.0) 60%,rgba(255,122,26,.35)),repeating-linear-gradient(0deg,rgba(255,180,90,.22) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,180,90,.22) 0 1px,transparent 1px 28px);
+  -webkit-mask:linear-gradient(0deg,#000 var(--av,62%),transparent calc(var(--av,62%) + 1%));mask:linear-gradient(0deg,#000 var(--av,62%),transparent calc(var(--av,62%) + 1%));animation:sobe 4s ease-in-out infinite alternate}
+@property --av{syntax:'<percentage>';inherits:false;initial-value:62%}
+@keyframes sobe{from{--av:20%}to{--av:62%}}
+.m8 .chip{top:18px;right:18px}.m9 .chip{top:18px;left:18px}
+/* 10 modo canteiro */
+.m10{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface) 60%)}
+.v-canteiro{padding:20px 20px 0;display:flex;flex-direction:column;gap:14px}
+.v-canteiro .chip{position:static;align-self:flex-start;background:var(--text);color:var(--bg)}
+.v-canteiro .botoes{display:flex;gap:10px}
+.v-canteiro .botoes b{flex:1;height:58px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--surface2);border:1px solid var(--line)}
+.v-canteiro .mic{background:var(--grad)!important;border:0!important;animation:pulsa2 1.8s infinite}
+@keyframes pulsa2{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 22%,transparent)}}
+@media (max-width:1100px){.mosaico{grid-template-columns:repeat(2,1fr);grid-template-areas:"a a" "a a" "b c" "d e" "f f" "g g" "h j" "i i"}}
+@media (max-width:640px){.mosaico{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d" "e" "f" "g" "h" "i" "j";grid-auto-rows:minmax(240px,auto)}.m1{min-height:380px}.m4,.m8,.m9,.m7{min-height:330px}.v-pix{position:relative;inset:auto;margin:20px 20px 0}}
+@media (prefers-reduced-motion:reduce){.mosaico *{animation:none!important}}
+
 /* ---------- Faixa amarela com foto ---------- */
 .faixa{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center;padding:0;color:#fff;isolation:isolate}
 .faixa-fotos{position:absolute;inset:-40px 0;z-index:-2}
@@ -451,7 +554,7 @@ header{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
       <span class="mono eyebrow">Recursos</span>
       <h2>O que o app faz pela obra</h2>
     </div>
-    <ol data-reveal class="feat" id="feat"></ol>
+    <div data-reveal class="mosaico" id="feat"></div>
   </div>
 </section>
 
@@ -971,8 +1074,42 @@ const RECURSOS = [
   ['Manual do proprietário', 'Fotos de canos e fios antes do reboco, entregues com a chave.'],
   ['Modo canteiro', 'Funciona sem internet, aceita voz e tem botões grandes para usar de luva.']
 ];
+// Mosaico: cada recurso ganha uma "mini tela" que mostra a ideia funcionando
+const VISUAL = [
+  // 01 câmera com fantasma: a foto de ontem, transparente, vai se alinhando com a de hoje
+  `<div class="v-foto"><img src="assets/img/alvenaria.jpg" alt=""><img class="fantasma" src="assets/img/alvenaria.jpg" alt=""><i class="mira"></i><span class="chip ok">Ângulo alinhado</span><span class="chip rec">● Foto 3 de 5</span></div>`,
+  // 02 diário
+  `<ul class="v-diario"><li><b>07:10</b>Concreto chegou</li><li><b>09:32</b>5 fotos da alvenaria</li><li><b>14:05</b>Vistoria do técnico</li><li><b>16:40</b>Fim do dia</li></ul>`,
+  // 03 cronograma
+  `<div class="v-gantt"><i style="--x:0;--w:34%"></i><i style="--x:22%;--w:40%"></i><i class="atraso" style="--x:46%;--w:30%"></i><i class="move" style="--x:60%;--w:36%"></i><span class="chip warn">+2 dias, chuva</span></div>`,
+  // 04 materiais
+  `<div class="v-foto escura"><img src="assets/img/material.jpg" alt=""><div class="v-estoque"><p>Bloco cerâmico<i style="--p:78%"></i></p><p>Cimento<i class="baixo" style="--p:18%"></i></p><p>Areia<i style="--p:55%"></i></p></div></div>`,
+  // 05 nota fiscal
+  `<div class="v-nf"><span>Chave de acesso</span><code>3526 1208 4471 0001 5500 1000 0123 4510 0012 3456</code><i class="scan"></i><span class="chip ok">12 itens no estoque</span></div>`,
+  // 06 Pix
+  `<div class="v-pix"><div><small>Etapa 4 · Alvenaria</small><b>Aprovada pelo engenheiro</b><span>5 fotos conferidas</span></div><button tabindex="-1">Liberar pagamento via Pix</button></div>`,
+  // 07 IA projeto x obra: projeto e obra lado a lado, com a linha que divide andando
+  `<div class="v-compara"><img src="assets/img/estrutura.jpg" alt=""><img class="projeto" src="assets/img/render.jpg" alt=""><i class="divisa"></i><span class="chip esq">Projeto</span><span class="chip dir">Obra</span></div>`,
+  // 08 gêmeo digital
+  `<div class="v-foto"><img src="assets/img/modelo3d.jpg" alt=""><i class="grade"></i><span class="chip ok">62% construído</span></div>`,
+  // 09 manual
+  `<div class="v-foto"><img src="assets/img/instalacoes.jpg" alt=""><span class="chip">Manual da casa · 48 fotos</span></div>`,
+  // 10 modo canteiro
+  `<div class="v-canteiro"><span class="chip">Sem internet · salvo no celular</span><div class="botoes"><b>📷</b><b class="mic">🎙</b><b>✓</b></div></div>`
+];
 document.getElementById('feat').innerHTML = RECURSOS.map(([t, d], i) =>
-  `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><div><h3 style="margin-bottom:4px">${t}</h3><p class="muted">${d}</p></div></li>`).join('');
+  `<article class="m m${i + 1}"><div class="m-vis" aria-hidden="true">${VISUAL[i]}</div><div class="m-txt"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+// Câmera com fantasma: o alinhamento roda uma vez ao aparecer na tela e de novo ao passar o mouse
+(() => {
+  const m1 = document.querySelector('.mosaico .m1'); if (!m1) return;
+  const tocar = () => { m1.classList.remove('ver'); void m1.offsetWidth; m1.classList.add('ver'); };
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { tocar(); o.disconnect(); } }), { threshold: .4 }).observe(m1);
+  m1.addEventListener('mouseenter', tocar);
+})();
+// Brilho que segue o mouse em cada peça
+document.querySelectorAll('.mosaico .m').forEach(m => m.addEventListener('pointermove', (e) => {
+  const r = m.getBoundingClientRect(); m.style.setProperty('--mx', (e.clientX - r.left) + 'px'); m.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
 
 // ---------- Cartões que inclinam com o ponteiro ----------
 if (temMouse && !semMovimento) document.querySelectorAll('[data-tilt]').forEach(c => {
