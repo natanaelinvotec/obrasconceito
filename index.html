@@ -92,12 +92,12 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 
 /* Maquete 3D */
 .model{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.stage{position:relative;min-height:460px;border-radius:24px;background:radial-gradient(ellipse at 50% 70%,var(--surface2),var(--surface) 70%);border:1px solid var(--line);overflow:hidden;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
+.stage{position:relative;min-height:500px;border-radius:24px;background:radial-gradient(ellipse at 50% 70%,var(--surface2),var(--surface) 70%);border:1px solid var(--line);overflow:hidden;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
 .stage.drag{cursor:grabbing}
 .stage .hint{position:absolute;left:16px;top:14px;color:var(--muted);display:flex;align-items:center;gap:8px;pointer-events:none}
 .stage .spin{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
 .stage .spin button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
-#world{position:absolute;left:50%;top:66%;width:0;height:0;transform-style:preserve-3d}
+#world{position:absolute;left:50%;top:60%;width:0;height:0;transform-style:preserve-3d}
 .box{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:translate .65s cubic-bezier(.22,1,.36,1)}
 .box i{position:absolute;left:0;top:0;display:block;background-color:var(--c);filter:brightness(var(--sh));transition:opacity .45s,background-color .45s}
 .box.off{translate:0 -70px}.box.off i{opacity:0!important}
@@ -106,6 +106,11 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .ele{--c:var(--m-ele)}.hid{--c:var(--m-hid)}.glass{--c:var(--m-glass)}.wood{--c:var(--m-wood)}
 #world[data-stage="4"] .wall i{opacity:.26}
 #world[data-stage="5"] .wall{--c:var(--m-plaster)}#world[data-stage="5"] .wall i{background-image:none}
+#world[data-stage="5"] .struct{--c:var(--m-plaster)}
+#world[data-stage="5"] .clad{--c:var(--m-wood)}#world[data-stage="5"] .clad i{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px)}
+.wall.in{--c:color-mix(in srgb,var(--m-wall) 82%,#fff)}#world[data-stage="5"] .wall.in{--c:#ECE7DE}
+.steel{--c:#3A3F47}.rebar{--c:#4A4F57}.water{--c:#39B6DA}.water i{box-shadow:0 0 18px rgba(57,182,218,.5)}.deck{--c:var(--m-wood)}.green{--c:#3F8A4E}
+.glass i{opacity:.62}
 .glass i{box-shadow:0 0 22px color-mix(in srgb,var(--m-glass) 60%,transparent)}
 .panel{display:flex;flex-direction:column;gap:14px}
 .steps{display:flex;flex-wrap:wrap;gap:8px}
@@ -203,7 +208,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
     <div class="head">
       <span class="mono eyebrow">Maquete interativa</span>
       <h2>Gire a obra e veja cada etapa subir</h2>
-      <p class="muted">Arraste com o mouse ou com o dedo. Escolha uma etapa para montar a casa até ali, com a cor de cada frente.</p>
+      <p class="muted">Arraste com o mouse ou com o dedo. A casa está sem cobertura para você ver os cômodos por dentro. Escolha uma etapa para montar a obra até ali.</p>
     </div>
     <div class="model">
       <div class="stage" id="stage" tabindex="0" role="img" aria-label="Maquete 3D da casa. Arraste ou use as setas do teclado para girar.">
@@ -350,9 +355,9 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // ---------- Maquete 3D ----------
 const mundo = document.getElementById('world'), palco = document.getElementById('stage');
-function caixa(etapa, x, y, z, w, h, d, classe, so) {
+function caixa(etapa, x, y, z, w, h, d, classe, so, ate) {
   const b = document.createElement('div');
-  b.className = 'box ' + classe; b.dataset.st = etapa; if (so) b.dataset.so = so;
+  b.className = 'box ' + classe; b.dataset.st = etapa; if (so) b.dataset.so = so; if (ate) b.dataset.ate = ate;
   b.style.transform = `translate3d(${x}px,${-(y + h / 2)}px,${z}px)`;
   const faces = [[w, h, `translateZ(${d / 2}px)`, 1], [w, h, `rotateY(180deg) translateZ(${d / 2}px)`, .72],
     [d, h, `rotateY(90deg) translateZ(${w / 2}px)`, .86], [d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, .8],
@@ -364,25 +369,74 @@ function caixa(etapa, x, y, z, w, h, d, classe, so) {
   }
   mundo.appendChild(b);
 }
-// terreno e fundação
-caixa(0, 0, -8, 0, 420, 8, 330, 'ground');
-caixa(1, 0, 0, 0, 300, 14, 220, 'found');
-// estrutura: pilares, lajes
-for (const px of [-134, 0, 134]) for (const pz of [-94, 94]) { caixa(2, px, 14, pz, 14, 90, 14, 'struct'); caixa(2, px, 114, pz, 14, 80, 14, 'struct'); }
-caixa(2, 0, 104, 0, 304, 10, 224, 'struct'); caixa(2, 0, 194, 0, 316, 10, 236, 'struct');
-// alvenaria: térreo e pavimento superior
-for (const [by, bh] of [[14, 90], [114, 80]]) {
-  for (const pz of [-94, 94]) { caixa(3, -67, by, pz, 120, bh, 8, 'wall'); caixa(3, 67, by, pz, 120, bh, 8, 'wall'); }
-  for (const px of [-134, 134]) caixa(3, px, by, 0, 8, bh, 174, 'wall');
+// ── Casa modelo: sobrado moderno (≈ 400 × 260 de planta), sem laje de cobertura para ver por dentro ──
+// Térreo X[-200,120] Z[-130,110]; pavimento superior em balanço X[-60,200] Z[-110,70] sobre a garagem.
+// A sala (X -200 a -60) tem pé-direito duplo: sem laje por cima.
+const T0 = 14, TH = 90, S0 = 104, SH = 10, P0 = 114, PH = 80, ESP = 8;
+// Parede com vãos. eixo 'x' = corre em X na posição z=fixo; eixo 'z' = corre em Z na posição x=fixo.
+// vaos: [início, fim, peitoril, altura do topo, 'porta' | 'vidro']
+function parede(et, eixo, fixo, a0, a1, y0, h, vaos = [], cls = 'wall') {
+  const seg = (p0, p1, yb, hh) => {
+    if (p1 - p0 < 1 || hh < 1) return;
+    const c = (p0 + p1) / 2, L = p1 - p0;
+    if (eixo === 'x') caixa(et, c, yb, fixo, L, hh, ESP, cls); else caixa(et, fixo, yb, c, ESP, hh, L, cls);
+  };
+  let cur = a0;
+  for (const [a, b, s, t, tipo] of vaos.slice().sort((p, q) => p[0] - q[0])) {
+    seg(cur, a, y0, h); seg(a, b, y0, s); seg(a, b, y0 + t, h - t); cur = b;
+    // esquadria: entra só no acabamento
+    const c = (a + b) / 2, L = b - a, cl = tipo === 'porta' ? 'wood' : 'glass';
+    if (eixo === 'x') caixa(5, c, y0 + s, fixo, L, t - s, 3, cl); else caixa(5, fixo, y0 + s, c, 3, t - s, L, cl);
+  }
+  seg(cur, a1, y0, h);
 }
-// instalações (aparecem só na etapa 4, com as paredes em raio-x)
-caixa(4, -104, 14, 94, 4, 172, 4, 'ele', 4); caixa(4, -34, 14, 94, 4, 172, 4, 'ele', 4); caixa(4, -69, 150, 94, 70, 4, 4, 'ele', 4);
-caixa(4, 134, 14, -40, 4, 172, 4, 'ele', 4); caixa(4, 134, 60, 0, 4, 4, 80, 'ele', 4);
-caixa(4, 52, 14, 94, 5, 130, 5, 'hid', 4); caixa(4, 96, 14, 94, 5, 130, 5, 'hid', 4); caixa(4, 74, 62, 94, 44, 5, 5, 'hid', 4);
-caixa(4, -134, 14, 40, 5, 130, 5, 'hid', 4);
-// acabamento: vidros, porta e painel de madeira
-caixa(5, 0, 132, 99, 232, 44, 3, 'glass'); caixa(5, 62, 16, 99, 108, 82, 3, 'glass'); caixa(5, -84, 16, 99, 66, 86, 3, 'wood');
-caixa(5, 139, 132, 0, 3, 44, 120, 'glass'); caixa(5, -139, 30, 20, 3, 56, 90, 'glass');
+// terreno, piscina e fundação (radier)
+caixa(0, -10, -8, 40, 560, 8, 440, 'ground');
+caixa(1, -40, 0, 0, 320, T0, 240, 'found');
+caixa(1, 190, 0, 60, 18, T0, 18, 'found'); caixa(1, 190, 0, -100, 18, T0, 18, 'found');
+caixa(1, -110, 0, 170, 190, 4, 70, 'found');                 // casco da piscina
+caixa(5, -110, 4, 170, 176, 1, 58, 'water');                  // água
+caixa(5, -110, 0, 128, 250, 3, 16, 'deck');                   // deck
+caixa(5, 40, 0, 150, 120, 2, 40, 'deck');                     // calçada da entrada
+for (const [x, z, w, d, h] of [[-235, -60, 30, 150, 10], [150, 175, 80, 40, 12], [235, -20, 30, 120, 14], [-60, 205, 70, 30, 9]])
+  caixa(5, x, 0, z, w, h, d, 'green');                        // jardim
+// estrutura: pilares do térreo e do superior, laje do superior (com o balanço) e esperas de aço
+const pilT = [[-200, -130], [-200, 110], [-200, -10], [-60, -130], [-60, 110], [120, -130], [120, 110], [30, -130], [30, 110]];
+for (const [x, z] of pilT) caixa(2, x, T0, z, 12, TH, 12, 'struct');
+caixa(2, 190, T0, 60, 7, TH, 7, 'steel'); caixa(2, 190, T0, -100, 7, TH, 7, 'steel');
+caixa(2, 70, S0, -20, 260, SH, 180, 'struct');                // laje do pavimento superior
+caixa(2, -130, S0, -130, 140, 10, 12, 'struct'); caixa(2, -130, S0, 110, 140, 10, 12, 'struct'); // vigas da sala
+caixa(2, -200, S0, -10, 12, 10, 240, 'struct');
+const pilS = [[-60, -110], [-60, 70], [70, -110], [70, 70], [200, -110], [200, 70]];
+for (const [x, z] of pilS) {
+  caixa(2, x, P0, z, 12, PH, 12, 'struct');
+  for (const dx of [-3, 3]) caixa(2, x + dx, P0 + PH, z, 2, 16, 2, 'rebar', null, 4); // esperas (somem no acabamento)
+}
+// alvenaria do térreo: sala de vidro, entrada, cozinha, garagem
+parede(3, 'x', 110, -200, 120, T0, TH, [[-185, -70, 0, 82, 'vidro'], [-45, 15, 0, 82, 'vidro'], [45, 75, 0, 80, 'porta']]);
+parede(3, 'x', -130, -200, 120, T0, TH, [[-175, -95, 28, 76, 'vidro'], [-20, 40, 30, 76, 'vidro'], [70, 100, 50, 76, 'vidro']]);
+parede(3, 'z', -200, -130, 110, T0, TH, [[-90, 60, 0, 82, 'vidro']]);
+parede(3, 'z', 120, -130, 110, T0, TH, [[-20, 20, 0, 80, 'porta']]);
+parede(3, 'z', -60, -130, 110, T0, TH, [[-40, 0, 0, 80, null], [50, 90, 0, 80, null]], 'wall in');   // sala × cozinha
+parede(3, 'x', -20, -60, 120, T0, TH, [[0, 30, 0, 80, null]], 'wall in');
+// alvenaria do superior: suítes com janela em fita, vista para o pé-direito duplo
+parede(3, 'x', 70, -60, 200, P0, PH, [[-45, 185, 24, 70, 'vidro']]);
+parede(3, 'x', -110, -60, 200, P0, PH, [[-35, 25, 28, 70, 'vidro'], [105, 165, 28, 70, 'vidro']]);
+parede(3, 'z', -60, -110, 70, P0, PH, [[-80, 40, 22, 70, 'vidro']]);
+parede(3, 'z', 200, -110, 70, P0, PH, [[-80, 20, 28, 70, 'vidro']], 'wall clad');
+parede(3, 'z', 70, -110, 70, P0, PH, [[10, 35, 0, 64, null]], 'wall in');
+parede(3, 'x', -20, -60, 70, P0, PH, [[0, 25, 0, 64, null]], 'wall in');
+parede(3, 'x', -20, 70, 200, P0, PH, [[110, 135, 0, 64, null]], 'wall in');
+// instalações: só na etapa 4, com as paredes em raio-x
+for (const [x, z, h, y] of [[-150, 110, 82, T0], [-10, 110, 82, T0], [-200, -40, 82, T0], [0, 70, 70, P0], [130, 70, 70, P0], [200, -40, 70, P0]])
+  caixa(4, x, y, z, 4, h, 4, 'ele', 4);
+caixa(4, -80, T0 + 80, 110, 160, 4, 4, 'ele', 4); caixa(4, 65, P0 + 62, 70, 260, 4, 4, 'ele', 4);
+for (const [x, z, h, y] of [[90, -130, 82, T0], [105, -130, 82, T0], [20, -110, 70, P0], [140, -110, 70, P0], [70, -60, 160, T0]])
+  caixa(4, x, y, z, 5, h, 5, 'hid', 4);
+caixa(4, 80, T0 + 4, -130, 80, 5, 5, 'hid', 4); caixa(4, 80, P0 + 4, -110, 120, 5, 5, 'hid', 4);
+caixa(4, -110, 0, 128, 6, 4, 50, 'hid', 4);
+// acabamento: guarda-corpo de vidro no balanço e brise de madeira na fachada
+caixa(5, 130, P0, 72, 130, 30, 2, 'glass');
 
 const ETAPAS = [
   { n: 1, nome: 'Fundação', k: '--c-found', img: 'assets/img/fundacao.jpg', txt: 'Valas, armação e baldrame. O mestre fotografa a ferragem antes de concretar e o engenheiro aprova pelo app.' },
@@ -395,8 +449,8 @@ const passos = document.getElementById('steps'), info = document.getElementById(
 function etapa(n) {
   mundo.dataset.stage = n;
   mundo.querySelectorAll('.box').forEach(b => {
-    const st = +b.dataset.st, so = b.dataset.so;
-    b.classList.toggle('off', !(st <= n && (!so || +so === n)));
+    const st = +b.dataset.st, so = b.dataset.so, ate = b.dataset.ate;
+    b.classList.toggle('off', !(st <= n && (!so || +so === n) && (!ate || n <= +ate)));
   });
   const e = ETAPAS[n - 1];
   passos.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n - 1));
@@ -417,9 +471,9 @@ etapa(3);
 
 // girar com mouse, toque, teclado e botões
 (() => {
-  let ry = -34, rx = -20, vy = 0, arrastando = false, ux = 0, uy = 0, parado = 0;
+  let ry = -32, rx = -36, vy = 0, arrastando = false, ux = 0, uy = 0, parado = 0;
   const pinta = () => {
-    const s = Math.min(1, palco.clientWidth / 560);
+    const s = Math.min(1.05, palco.clientWidth / 720);
     mundo.style.transform = `scale3d(${s},${s},${s}) rotateX(${rx}deg) rotateY(${ry}deg)`;
   };
   palco.addEventListener('pointerdown', e => {
@@ -430,7 +484,7 @@ etapa(3);
     if (!arrastando) return;
     const dx = e.clientX - ux, dy = e.clientY - uy; ux = e.clientX; uy = e.clientY;
     ry += dx * .45; vy = dx * .45;
-    if (e.pointerType !== 'touch') rx = Math.max(-62, Math.min(-6, rx - dy * .3)); // no toque, o gesto vertical rola a página
+    if (e.pointerType !== 'touch') rx = Math.max(-78, Math.min(-6, rx - dy * .3)); // no toque, o gesto vertical rola a página
     parado = performance.now();
   });
   const solta = () => { arrastando = false; palco.classList.remove('drag'); parado = performance.now(); };
