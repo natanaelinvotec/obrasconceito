@@ -263,6 +263,10 @@ const SEMENTES = {
 // ───────────────────────── motor ─────────────────────────
 export function instalar(h) {
   const { $, esc, chip, brl, dataBR, hoje, aviso, msgErro, db, RENDER, cache, podeVer, podeEditar, abrir, icone, urlImg } = h;
+  // Quem abre o painel com a página antiga guardada no aparelho ainda não tem estes dois blocos: cria na hora.
+  if (!$('#abas-mod')) $('#modulo').insertAdjacentHTML('beforebegin', '<div id="abas-mod"></div>');
+  if (!$('#impressao')) document.body.insertAdjacentHTML('beforeend', '<div id="impressao"></div>');
+  if (![...document.styleSheets].some((f) => (f.href || '').includes('admin.css?v=3'))) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="admin.css?v=3">');
   const MOD = Object.fromEntries(MODS.map((m) => [m.id, m]));
   MOD.seguranca = { id: 'seguranca', tools: ABAS_SEGURANCA };
   const caminho = (mod, t) => t.col || `ferramentas/${mod}/${t.id}`;
