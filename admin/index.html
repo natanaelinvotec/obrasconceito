@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="admin.css?v=2">
+<link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body>
 
@@ -81,6 +81,7 @@
       <div><small id="topo-sub"></small><h1 id="topo-titulo"></h1></div>
       <div class="topo-acoes" id="topo-acoes"></div>
     </header>
+    <div id="abas-mod"></div>
     <div id="modulo"></div>
   </main>
 </div>
@@ -96,8 +97,10 @@
 </dialog>
 
 <div id="aviso" role="status" aria-live="polite"></div>
+<!-- Folha usada só na hora de gerar PDF de um registro ou imprimir o QR -->
+<div id="impressao"></div>
 
-<script type="module" src="admin.js?v=2"></script>
+<script type="module" src="admin.js?v=3"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});</script>
 </body>
 </html>

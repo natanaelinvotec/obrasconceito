@@ -65,6 +65,60 @@ service cloud.firestore {
     match /notas/{id}     { allow read: if pode('notas', 'ver');     allow write: if pode('notas', 'editar'); }
     match /seguranca/{id} { allow read: if pode('seguranca', 'ver'); allow write: if pode('seguranca', 'editar'); }
 
+    // Ferramentas por módulo (admin/ferramentas.js): ferramentas/{modulo}/{ferramenta}/{registro}.
+    // Vale a mesma permissão do módulo; ferramenta nova não precisa de regra nova.
+    match /ferramentas/{mod}/{tool}/{id} {
+      allow read: if pode(mod, 'ver');
+      allow write: if pode(mod, 'editar');
+    }
+
+    // ── Tela do QR do canteiro (sem senha) ──
+    // Recados do dia de cada obra: quem tem o endereço do QR lê; só o canteiro escreve.
+    match /qr/{obraId} {
+      allow read: if true;
+      allow write: if pode('canteiro', 'editar');
+    }
+    // Guia de execução por ofício: conteúdo de instrução, sem dado de obra.
+    match /guia/{id} {
+      allow read: if true;
+      allow write: if pode('execucao', 'editar');
+    }
+    // Avisos enviados pelo QR (dúvida, falta de material, quase-acidente, produção).
+    // Qualquer pessoa cria, mas só com estes campos, texto curto e para um QR que existe.
+    match /chamados/{id} {
+      allow create: if true
+        && request.resource.data.keys().hasOnly(['tipo', 'obraId', 'obra', 'oficio', 'texto', 'nome', 'status', 'criadoEm'])
+        && request.resource.data.tipo in ['Dúvida', 'Faltou material', 'Quase-acidente', 'Produção do dia']
+        && request.resource.data.status == 'Aberto'
+        && request.resource.data.texto is string && request.resource.data.texto.size() > 0 && request.resource.data.texto.size() <= 500
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 60
+        && request.resource.data.oficio is string && request.resource.data.oficio.size() <= 30
+        && request.resource.data.obra is string && request.resource.data.obra.size() <= 120
+        && request.resource.data.criadoEm == request.time
+        && exists(/databases/$(db)/documents/qr/$(request.resource.data.obraId));
+      allow read: if pode('canteiro', 'ver');
+      allow update, delete: if pode('canteiro', 'editar');
+    }
+
+    // ── Site público ──
+    // Pedidos de orçamento do site: qualquer visitante cria (campos limitados); só o marketing lê.
+    match /leads/{id} {
+      allow create: if true
+        && request.resource.data.keys().hasOnly(['nome', 'telefone', 'mensagem', 'status', 'criadoEm'])
+        && request.resource.data.status == 'Novo'
+        && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 80
+        && request.resource.data.telefone is string && request.resource.data.telefone.size() <= 30
+        && request.resource.data.mensagem is string && request.resource.data.mensagem.size() <= 800
+        && request.resource.data.criadoEm == request.time;
+      allow read: if pode('marketing', 'ver');
+      allow update, delete: if pode('marketing', 'editar');
+    }
+    // Obras entregues mostradas no site: só as marcadas "Mostrar no site" ficam públicas.
+    match /portfolio/{id} {
+      allow read: if (true && resource.data.publicar == true) || pode('marketing', 'ver');
+      allow write: if pode('marketing', 'editar');
+    }
+
     // Conteúdo do site (textos e contato): leitura pública, escrita pelo editor
     match /site/{docId} {
       allow read: if true;

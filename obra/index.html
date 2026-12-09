@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Canteiro · Obras Conceito</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D0F12">
+<style>
+/* Tela do QR do canteiro: letras grandes, botões grandes, pouco texto. Funciona sem senha. */
+:root{--bg:#0D0F12;--card:#171A1F;--linha:#2A2F37;--txt:#F1F3F6;--txt2:#A9B0BA;--acento:#FF7A1A;--ok:#3DDC84}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:150px}
+header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:var(--bg);z-index:5}
+header svg{flex:none}header small{display:block;color:var(--txt2);font-size:13px}header b{font-size:19px;line-height:1.2}
+main{padding:16px 18px;display:flex;flex-direction:column;gap:18px;max-width:640px;margin:auto}
+h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+.recado{background:#3A2A12;border:1px solid #6B4A16;border-radius:16px;padding:14px 16px;font-weight:600}
+.oficios{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.oficios button{flex:none;min-height:52px;padding:0 18px;border-radius:999px;border:2px solid var(--linha);background:var(--card);color:var(--txt);font:700 16px inherit;cursor:pointer}
+.oficios button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#1A0E02}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:18px}
+.card h3{margin:0 0 4px;font-size:21px;line-height:1.25}.card .etq{font-size:13px;color:var(--txt2);font-weight:600}
+ol,ul{margin:10px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol{counter-reset:p}ol li{counter-increment:p;display:flex;gap:12px}
+ol li::before{content:counter(p);flex:none;width:32px;height:32px;border-radius:50%;background:var(--acento);color:#1A0E02;font-weight:800;display:grid;place-items:center}
+.sub{margin:16px 0 0;font-size:13px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:.06em}
+.traco li{padding-left:14px;border-left:3px solid var(--acento)}
+.check label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:26px;height:26px;accent-color:var(--ok);flex:none}
+.card img{width:100%;border-radius:14px;margin-top:12px}
+.linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.b{min-height:52px;padding:0 18px;border-radius:14px;border:2px solid var(--linha);background:transparent;color:var(--txt);font:700 16px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.b.cheio{background:var(--acento);border-color:var(--acento);color:#1A0E02}
+.barra{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(13,15,18,.96);border-top:1px solid var(--linha)}
+.barra .b{justify-content:center;font-size:15px;padding:0 8px;text-align:center}
+.barra .perigo{border-color:#B42330;color:#FF8A80}
+dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--txt)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog form{padding:20px;display:flex;flex-direction:column;gap:12px}
+dialog h3{margin:0;font-size:20px}
+textarea,input[type=text]{width:100%;border-radius:14px;border:2px solid var(--linha);background:var(--bg);color:var(--txt);font:17px inherit;padding:12px 14px}
+textarea{min-height:120px}
+.msg{min-height:22px;margin:0;font-size:14px;color:#FF8A80}.msg.ok{color:var(--ok)}
+.vazio{color:var(--txt2)}
+</style>
+</head>
+<body>
+<header>
+  <svg aria-hidden="true" width="36" height="36" viewBox="0 0 48 48" fill="none"><path d="M40 12V8H8v32h32v-4" stroke="#F1F3F6" stroke-width="5" stroke-linecap="square"/><path d="M24 8v17" stroke="#FF7A1A" stroke-width="3"/><path d="M24 25l-5 6 5 7 5-7z" fill="#FF7A1A"/></svg>
+  <div><small>Canteiro</small><b id="obra">Obras Conceito</b></div>
+</header>
+<main>
+  <p class="recado" id="recado" hidden></p>
+  <section><h2>Qual é o seu ofício?</h2><div class="oficios" id="oficios"></div></section>
+  <section id="secHoje" hidden><h2>O que fazer hoje</h2><div class="card"><ol id="hoje"></ol></div></section>
+  <section><h2>Como fazer</h2><div id="guias" style="display:flex;flex-direction:column;gap:14px"></div></section>
+  <a class="b" id="emergencia" hidden>📞 Ligar para a emergência da obra</a>
+</main>
+<nav class="barra" aria-label="Avisar o mestre">
+  <button class="b cheio" data-tipo="Dúvida">Tenho uma dúvida</button>
+  <button class="b cheio" data-tipo="Faltou material">Faltou material</button>
+  <button class="b" data-tipo="Produção do dia">Produção do dia</button>
+  <button class="b perigo" data-tipo="Quase-acidente">Quase-acidente</button>
+</nav>
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h3 id="dlgTitulo"></h3>
+    <textarea id="texto" required maxlength="500" placeholder="Escreva aqui"></textarea>
+    <input type="text" id="nome" maxlength="60" placeholder="Seu nome">
+    <p class="msg" id="msg" role="alert"></p>
+    <div class="linha" style="margin:0"><button class="b" value="cancelar" formnovalidate>Fechar</button><button class="b cheio" value="enviar" id="enviar">Enviar ao mestre</button></div>
+  </form>
+</dialog>
+<script type="module">
+import { firebaseConfig } from '../assets/js/firebase-config.js';
+import { GUIA_PADRAO, OFICIOS } from '../assets/js/guia-padrao.js';
+
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const linhas = (s) => String(s || '').split('\n').map((x) => x.trim()).filter(Boolean);
+const obraId = new URLSearchParams(location.search).get('o') || '';
+let oficio = 'Pedreiro'; try { oficio = localStorage.getItem('oc-oficio') || oficio; } catch {}
+let guias = GUIA_PADRAO, obraNome = '';
+
+// O Firebase só é carregado se houver internet; sem ele a tela mostra o guia padrão guardado no aparelho.
+let fb;
+const firebase = () => (fb ||= (async () => {
+  const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js');
+  const F = await import('https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-lite.js');
+  return { db: F.getFirestore(initializeApp(firebaseConfig)), F };
+})());
+
+function falar(texto, botao) {
+  if (!('speechSynthesis' in window)) return;
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); botao.textContent = '🔊 Ouvir'; return; }
+  const u = new SpeechSynthesisUtterance(texto); u.lang = 'pt-BR'; u.rate = 0.95;
+  u.onend = () => { botao.textContent = '🔊 Ouvir'; }; botao.textContent = '■ Parar'; speechSynthesis.speak(u);
+}
+
+function desenhar() {
+  $('#oficios').innerHTML = OFICIOS.map((o) => `<button type="button" aria-pressed="${o === oficio}" data-o="${o}">${o}</button>`).join('');
+  const meus = guias.filter((g) => g.oficio === oficio);
+  $('#guias').innerHTML = meus.length ? meus.map((g, i) => `<article class="card">
+    <span class="etq">${esc(g.etapa || '')}</span><h3>${esc(g.titulo)}</h3>
+    <ol>${linhas(g.passos).map((p) => `<li><span>${esc(p)}</span></li>`).join('')}</ol>
+    ${linhas(g.traco).length ? `<p class="sub">Traços e medidas</p><ul class="traco">${linhas(g.traco).map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+    ${linhas(g.checklist).length ? `<p class="sub">Confira antes de terminar</p><ul class="check">${linhas(g.checklist).map((p) => `<li><label><input type="checkbox">${esc(p)}</label></li>`).join('')}</ul>` : ''}
+    ${g.foto ? `<img src="${esc(g.foto)}" alt="Foto de referência" loading="lazy">` : ''}
+    <div class="linha">${'speechSynthesis' in window ? `<button class="b" data-ouvir="${i}">🔊 Ouvir</button>` : ''}${/^https:\/\//.test(g.video || '') ? `<a class="b" href="${esc(g.video)}" target="_blank" rel="noopener">▶ Ver vídeo</a>` : ''}</div>
+  </article>`).join('') : '<p class="vazio">Ainda não há guia para este ofício. Fale com o mestre.</p>';
+  $('#guias').onclick = (e) => { const b = e.target.closest('[data-ouvir]'); if (!b) return; const g = meus[b.dataset.ouvir];
+    falar([g.titulo, ...linhas(g.passos).map((p, n) => `Passo ${n + 1}. ${p}`), 'Antes de terminar, confira.', ...linhas(g.checklist)].join('. '), b); };
+}
+$('#oficios').onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return; oficio = b.dataset.o; try { localStorage.setItem('oc-oficio', oficio); } catch {} desenhar(); };
+desenhar();
+
+// Dados da obra (recados do dia) e guia adaptado pelo engenheiro
+(async () => {
+  try {
+    const { db, F } = await firebase();
+    if (obraId) {
+      const s = await F.getDoc(F.doc(db, 'qr', obraId));
+      if (s.exists()) {
+        const q = s.data(); obraNome = q.obra || '';
+        $('#obra').textContent = obraNome || 'Obras Conceito'; document.title = `${obraNome} · canteiro`;
+        if (q.aviso) { $('#recado').textContent = q.aviso; $('#recado').hidden = false; }
+        if (linhas(q.hoje).length) { $('#hoje').innerHTML = linhas(q.hoje).map((t) => `<li><span>${esc(t)}</span></li>`).join(''); $('#secHoje').hidden = false; }
+        if (q.emergencia) { $('#emergencia').href = 'tel:' + q.emergencia.replace(/[^\d+]/g, ''); $('#emergencia').hidden = false; }
+      }
+    }
+    const g = await F.getDocs(F.collection(db, 'guia'));
+    if (g.size) { guias = g.docs.map((d) => d.data()); desenhar(); }
+  } catch (e) { console.warn('Sem dados da obra agora; mostrando o guia padrão.', e); }
+})();
+
+// Avisos ao mestre
+let tipo = '';
+document.querySelector('.barra').onclick = (e) => {
+  const b = e.target.closest('[data-tipo]'); if (!b) return; tipo = b.dataset.tipo;
+  $('#dlgTitulo').textContent = tipo; $('#msg').textContent = ''; $('#msg').className = 'msg'; $('#texto').value = '';
+  $('#texto').placeholder = { 'Dúvida': 'Qual é a dúvida?', 'Faltou material': 'Qual material e quanto falta?', 'Produção do dia': 'O que você fez hoje e quanto? Ex.: 18 m² de reboco', 'Quase-acidente': 'O que quase aconteceu e onde? Não precisa se identificar.' }[tipo];
+  $('#nome').placeholder = tipo === 'Quase-acidente' ? 'Seu nome (se quiser)' : 'Seu nome';
+  $('#dlg').showModal();
+};
+$('#form').onsubmit = async (e) => {
+  if (e.submitter?.value !== 'enviar') return;
+  e.preventDefault();
+  const msg = $('#msg'), btn = $('#enviar');
+  if (!obraId) { msg.textContent = 'Este endereço não é de uma obra. Leia o QR do canteiro de novo.'; return; }
+  btn.disabled = true; msg.className = 'msg ok'; msg.textContent = 'Enviando…';
+  try {
+    const { db, F } = await firebase();
+    await F.addDoc(F.collection(db, 'chamados'), { tipo, obraId, obra: obraNome, oficio, texto: $('#texto').value.trim().slice(0, 500), nome: $('#nome').value.trim().slice(0, 60), status: 'Aberto', criadoEm: F.serverTimestamp() });
+    msg.textContent = 'Enviado. O mestre já foi avisado no painel.'; setTimeout(() => $('#dlg').close(), 1600);
+  } catch (err) { console.warn(err); msg.className = 'msg'; msg.textContent = 'Não foi possível enviar agora. Avise o mestre pessoalmente.'; }
+  finally { btn.disabled = false; }
+};
+</script>
+</body>
+</html>

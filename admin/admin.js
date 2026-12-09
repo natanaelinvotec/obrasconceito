@@ -9,6 +9,7 @@ import {
   writeBatch, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js';
 import { firebaseConfig } from '../assets/js/firebase-config.js';
+import { MODS, PERMISSOES_EXTRAS, instalar } from './ferramentas.js?v=3';
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -44,6 +45,7 @@ const MODULOS = [
   { id: 'materiais', nome: 'Materiais', d: 'M4 8l8-4 8 4-8 4zM4 8v8l8 4 8-4V8M12 12v8' },
   { id: 'notas', nome: 'Notas fiscais', d: 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6' },
   { id: 'seguranca', nome: 'Segurança', d: 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6zM8.5 12l2.5 2.5 4.5-5' },
+  ...MODS.map(({ id, nome, d }) => ({ id, nome, d })),
   { id: 'editor', nome: 'Editor do site', d: 'M4 5h16v14H4zM4 9h16M9 9v10' },
   { id: 'usuarios', nome: 'Usuários', d: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21v-1a6 6 0 0 1 12 0v1M19 8v6M16 11h6' }
 ];
@@ -56,11 +58,12 @@ const PERFIS = {
   arquiteto: { nome: 'Arquiteto', permissoes: { visao: 'ver', obras: 'ver', etapas: 'ver', diario: 'editar', materiais: 'ver' } },
   mestre: { nome: 'Mestre de obras', permissoes: { visao: 'ver', obras: 'ver', etapas: 'editar', diario: 'editar', materiais: 'editar', notas: 'editar', seguranca: 'ver' } },
   tecnico: { nome: 'Técnico de segurança', permissoes: { visao: 'ver', obras: 'ver', diario: 'ver', seguranca: 'editar' } },
-  cliente: { nome: 'Dono da obra (só vê)', permissoes: { visao: 'ver', obras: 'ver', etapas: 'ver', diario: 'ver', materiais: 'ver', notas: 'ver', seguranca: 'ver' } },
+  cliente: { nome: 'Dono da obra', permissoes: { visao: 'ver', obras: 'ver', etapas: 'ver', diario: 'ver', materiais: 'ver', notas: 'ver', seguranca: 'ver' } },
   marketing: { nome: 'Marketing (site)', permissoes: { editor: 'editar' } },
   visualizador: { nome: 'Somente leitura', permissoes: tudo('ver') },
   personalizado: { nome: 'Personalizado', permissoes: {} }
 };
+for (const [p, extra] of Object.entries(PERMISSOES_EXTRAS)) Object.assign(PERFIS[p].permissoes, extra);
 // "dono" é o papel interno de quem administra a plataforma (não confundir com o dono da obra).
 const NOME_PAPEL = { dono: 'Administrador (acesso total)', ...Object.fromEntries(Object.entries(PERFIS).map(([k, v]) => [k, v.nome])) };
 
@@ -155,7 +158,9 @@ function montarPainel() {
 }
 
 const RENDER = {};
-async function abrir(id) {
+async function abrir(caminho) {
+  // o endereço pode ser "modulo" ou "modulo/ferramenta" (aba)
+  const [id, sub] = String(caminho || '').split('/');
   const mod = MODULOS.find((m) => m.id === id);
   const permitido = mod && (id === 'usuarios' ? eu.papel === 'dono' : podeVer(id));
   if (!permitido) { const prim = $('#menu a'); if (prim && prim.dataset.mod !== id) location.hash = prim.dataset.mod; return; }
@@ -165,7 +170,8 @@ async function abrir(id) {
   $('#topo-acoes').innerHTML = '';
   $('#modulo').innerHTML = '<div class="card vazio">Carregando…</div>';
   $('#modulo').onclick = null;
-  try { await (RENDER[id] || crud(id))(); }
+  $('#abas-mod').innerHTML = '';
+  try { await (RENDER[id] || crud(id))(sub); }
   catch (e) { console.error(e); $('#modulo').innerHTML = `<div class="card vazio">${esc(msgErro(e))}</div>`; }
 }
 
@@ -311,7 +317,9 @@ const CADASTROS = {
       { k: 'etapa', rotulo: 'Etapa', tipo: 'select', opcoes: ETAPAS },
       { k: 'tipo', rotulo: 'Tipo', tipo: 'select', opcoes: ['Fotos da etapa', 'Observação do dia', 'Visita', 'Entrega de material', 'Ocorrência'] },
       { k: 'clima', rotulo: 'Clima', tipo: 'select', opcoes: ['Sol', 'Nublado', 'Chuva', 'Chuva forte'] }, { k: 'equipe', rotulo: 'Pessoas na equipe', tipo: 'number' },
+      { k: 'equipamentos', rotulo: 'Equipamentos no canteiro (betoneira, andaime…)', larga: true },
       { k: 'descricao', rotulo: 'O que foi feito hoje', tipo: 'textarea' },
+      { k: 'ocorrencias', rotulo: 'Ocorrências e visitas do dia', tipo: 'textarea' },
       ...[1, 2, 3, 4, 5].map((n) => ({ k: 'foto' + n, rotulo: `Foto ${n} de 5`, tipo: 'imagem', max: 800 }))
     ],
     colunas: [
@@ -683,3 +691,7 @@ function editarUsuario(u) {
   const form = $('#janela-form'); ligarPerfil(form);
   $('#btn-reset').onclick = async () => { try { await sendPasswordResetEmail(auth, u.email); aviso('E-mail enviado para ' + u.email); } catch (e) { aviso(msgErro(e)); } };
 }
+
+// ───────────────────────── ferramentas por módulo (admin/ferramentas.js) ─────────────────────────
+instalar({ $, esc, chip, brl, dataBR, hoje, aviso, msgErro, db, RENDER, cache, podeVer, podeEditar, abrir, icone, urlImg,
+  campoHTML, janela, comprimir, lista, crud, opObras, eu: () => eu });
